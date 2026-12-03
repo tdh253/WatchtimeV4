@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+       <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
@@ -1043,12 +1043,23 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
 
   var fbDb = null, fbUid = null, fbTimer = null, fbInited = false;
 
+  function fsErr(e) {
+    if (e.code === "permission-denied") return "Accès refusé par Firestore : la base doit être créée et les règles publiées (voir étapes Firebase).";
+    return "Erreur cloud : " + (e.code || e.message);
+  }
+
+  function pushNow(entries) {
+    fbDb.collection("users").doc(fbUid).set({ entries: JSON.stringify(entries), updated: Date.now() })
+      .then(function () { state.fbMsg = "Sauvegardé dans le cloud ✓ (" + entries.length + " titres)"; render(); })
+      .catch(function (e) { state.fbMsg = fsErr(e); render(); });
+  }
+
   function pushToCloud(entries) {
     if (!fbDb || !fbUid) return;
     clearTimeout(fbTimer);
     fbTimer = setTimeout(function () {
       fbDb.collection("users").doc(fbUid).set({ entries: JSON.stringify(entries), updated: Date.now() })
-        .catch(function (e) { state.fbMsg = "Erreur d'envoi : " + (e.code || e.message); });
+        .then(function () { state.fbMsg = "Sauvegardé dans le cloud ✓ (" + entries.length + " titres)"; render(); }, function (e) { state.fbMsg = fsErr(e); render(); });
     }, 1200);
   }
 
@@ -1060,9 +1071,8 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       var keyOf = function (e) { return e.type + normalizeKey(e.title); };
       var seen = {}; cloud.forEach(function (e) { seen[keyOf(e)] = 1; });
       var merged = cloud.concat(state.entries.filter(function (e) { return !seen[keyOf(e)]; }));
-      state.entries = merged; saveEntries(merged);
-      state.fbMsg = "Synchronisé (" + merged.length + " titres)"; render();
-    }).catch(function (e) { state.fbMsg = "Erreur de synchronisation : " + (e.code || e.message); render(); });
+      state.entries = merged; saveEntries(merged); pushNow(merged);
+    }).catch(function (e) { state.fbMsg = fsErr(e); render(); });
   }
 
   function initFirebase() {
@@ -1921,14 +1931,3 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
