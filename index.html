@@ -28,14 +28,9 @@
   .serif { font-family: 'Libre Caslon Text', serif; }
   .mono { font-family: 'IBM Plex Mono', monospace; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; width: 100%; box-sizing: border-box; }
-  .sprockets { display: flex; justify-content: space-between; padding: 6px 12px; background: var(--velvet); }
-  .sprockets span { width: 10px; height: 10px; border-radius: 50%; background: var(--bg); margin: 6px 0; }
   header { border-bottom: 1px solid var(--line); }
-  .header-inner { padding: 32px 0 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
   .eyebrow { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--gold); margin-bottom: 4px; }
   h1.title { font-size: 56px; margin: 0; }
-  .total-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: center; margin-top: 6px; }
-  .total-value { font-size: 40px; color: var(--gold); text-align: center; }
   main { padding: 24px 0 60px; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 24px; overflow: hidden; }
   .panel-header { padding: 12px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: none; cursor: pointer; text-align: left; }
@@ -65,12 +60,6 @@
   .hint.bad { color: #D9756B; }
   .computed-box { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: var(--cardAlt); border: 1px solid var(--goldDim); }
   .add-btn { width: 100%; padding: 11px; border-radius: 12px; background: var(--velvet); color: var(--cream); border: none; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.04em; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .stats-panel { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .stat-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; }
-  .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 26px; margin-top: 2px; }
-  .stat-sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
-  .section-title { display: flex; align-items: center; gap: 8px; color: var(--gold); margin-bottom: 12px; }
-  .section-title h3 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; margin: 0; letter-spacing: 0.04em; }
   .empty-box { padding: 24px; text-align: center; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-family: 'Libre Caslon Text', serif; font-size: 14px; }
   .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
   .poster-card { position: relative; border-radius: 16px; overflow: hidden; background: var(--cardAlt); border: 1px solid var(--line); }
@@ -113,9 +102,6 @@
   .episode-row input[type=checkbox] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold); flex-shrink: 0; }
   .episode-name { font-family: 'Libre Caslon Text', serif; font-size: 13.5px; color: var(--cream); line-height: 1.3; }
   .episode-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-  .delete-btn { background: none; border: none; color: var(--muted); cursor: pointer; opacity: 0.6; font-size: 15px; }
-  .delete-btn:hover { opacity: 1; }
-
 body{background:radial-gradient(120% 60% at 50% 0%,#2a1d12 0%,#120e0b 60%)!important}
 .app{max-width:520px;margin:0 auto;padding:18px 16px 110px;position:relative}
 .filmstrip{position:absolute;top:0;left:-16px;right:-16px;height:70px;opacity:.35;background:repeating-linear-gradient(90deg,#3a2616 0 18px,#120e0b 18px 26px);transform:skewY(-4deg);border-radius:6px}
@@ -131,7 +117,7 @@ h1.big{font-size:64px;margin:6px 0 0;color:#f3ecdf;line-height:1}.sub{color:var(
 .preview .poster-grid{grid-template-columns:repeat(3,1fr)}.statsmini{margin-top:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two small{color:var(--muted);display:block}.two b{font-size:34px;color:var(--cream)}.two em{color:#6fbf73;font-style:normal;display:block;font-size:12px}
 .topbar{display:flex;align-items:center;gap:12px;margin:6px 0 16px}.ttl{font-size:30px;margin:0;color:var(--cream)}.ttl.gold{color:var(--gold)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#16110c;border-top:1px solid #3a2d1c;padding:8px 0 22px;z-index:40}.tabbar button{flex:1;background:none;border:none;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.tabbar button span{font-size:22px}.tabbar button.on{color:var(--gold)}
-.rank{padding:6px 12px}.rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a2016}.rrow:last-child{border:none}.rn{color:var(--gold);width:20px}.rth{width:38px;height:54px;border-radius:6px;overflow:hidden;background:#241f19;display:flex;align-items:center;justify-content:center}.rth img{width:100%;height:100%;object-fit:cover}.rt{flex:1;font-size:14px}.rs{color:var(--gold);font-size:12px}
+.rank{padding:6px 12px}.rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a2016}.rrow:last-child{border:none}.rn{color:var(--gold);width:20px}.rt{flex:1;font-size:14px}.rs{color:var(--gold);font-size:12px}
 .poster-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}.poster-card{border-radius:20px!important}.poster-card .poster-info{position:absolute;left:0;right:0;bottom:0;padding:34px 38px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}.poster-card .poster-rating{top:8px!important;right:8px!important;bottom:auto!important;width:28px;height:28px;background:var(--gold)!important}.poster-card .poster-rating-inner{background:transparent!important;color:#15120F!important;font-weight:700}.poster-card .poster-delete{top:auto!important;bottom:8px!important;right:8px!important}
 .i{width:1.15em;height:1.15em;vertical-align:-.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.donutcard{display:flex;align-items:center;gap:20px}.donut{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.donut .dh{width:98px;height:98px;border-radius:50%;background:#16110c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.donut .dh b{font-size:17px;color:var(--gold)}.donut .dh small{color:var(--muted);font-size:11px}.legend div{margin:8px 0;color:var(--cream);font-size:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .gauge{height:4px;background:rgba(255,255,255,.22);border-radius:2px;margin-top:6px;overflow:hidden}.gfill{height:100%;background:var(--gold);border-radius:2px}.gfill.done{background:#6fbf73}.gtxt{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#cfc6b8;margin-top:3px}
@@ -169,206 +155,74 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
 <script>
 (function () {
   "use strict";
-
-  // ===================== BASE DE DONNÉES LOCALE =====================
   var KNOWN_MOVIES = {
-  "interstellar": { matchedTitle: "Interstellar", year: 2014, runtimeMinutes: 169 },
-  "inception": { matchedTitle: "Inception", year: 2010, runtimeMinutes: 148 },
-  "titanic": { matchedTitle: "Titanic", year: 1997, runtimeMinutes: 195 },
-  "avatar": { matchedTitle: "Avatar", year: 2009, runtimeMinutes: 162 },
-  "avatar la voie de leau": { matchedTitle: "Avatar : La Voie de l'eau", year: 2022, runtimeMinutes: 192 },
-  "le fabuleux destin damelie poulain": { matchedTitle: "Le Fabuleux Destin d'Amélie Poulain", year: 2001, runtimeMinutes: 122 },
-  "intouchables": { matchedTitle: "Intouchables", year: 2011, runtimeMinutes: 112 },
-  "oss 117 le caire nid despions": { matchedTitle: "OSS 117 : Le Caire nid d'espions", year: 2006, runtimeMinutes: 99 },
-  "the dark knight": { matchedTitle: "The Dark Knight", year: 2008, runtimeMinutes: 152 },
-  "the dark knight rises": { matchedTitle: "The Dark Knight Rises", year: 2012, runtimeMinutes: 165 },
-  "batman begins": { matchedTitle: "Batman Begins", year: 2005, runtimeMinutes: 140 },
-  "oppenheimer": { matchedTitle: "Oppenheimer", year: 2023, runtimeMinutes: 180 },
-  "barbie": { matchedTitle: "Barbie", year: 2023, runtimeMinutes: 114 },
-  "dune": { matchedTitle: "Dune", year: 2021, runtimeMinutes: 155 },
-  "dune deuxieme partie": { matchedTitle: "Dune : Deuxième Partie", year: 2024, runtimeMinutes: 166 },
-  "gladiator": { matchedTitle: "Gladiator", year: 2000, runtimeMinutes: 155 },
-  "le seigneur des anneaux la communaute de lanneau": { matchedTitle: "Le Seigneur des anneaux : La Communauté de l'anneau", year: 2001, runtimeMinutes: 178 },
-  "le seigneur des anneaux les deux tours": { matchedTitle: "Le Seigneur des anneaux : Les Deux Tours", year: 2002, runtimeMinutes: 179 },
-  "le seigneur des anneaux le retour du roi": { matchedTitle: "Le Seigneur des anneaux : Le Retour du Roi", year: 2003, runtimeMinutes: 201 },
-  "pulp fiction": { matchedTitle: "Pulp Fiction", year: 1994, runtimeMinutes: 154 },
-  "fight club": { matchedTitle: "Fight Club", year: 1999, runtimeMinutes: 139 },
-  "forrest gump": { matchedTitle: "Forrest Gump", year: 1994, runtimeMinutes: 142 },
-  "matrix": { matchedTitle: "Matrix", year: 1999, runtimeMinutes: 136 },
-  "parasite": { matchedTitle: "Parasite", year: 2019, runtimeMinutes: 132 },
-  "joker": { matchedTitle: "Joker", year: 2019, runtimeMinutes: 122 },
-  "top gun maverick": { matchedTitle: "Top Gun: Maverick", year: 2022, runtimeMinutes: 130 },
-  "spider man across the spider verse": { matchedTitle: "Spider-Man: Across the Spider-Verse", year: 2023, runtimeMinutes: 140 },
-  "avengers endgame": { matchedTitle: "Avengers: Endgame", year: 2019, runtimeMinutes: 181 },
-  "avengers infinity war": { matchedTitle: "Avengers: Infinity War", year: 2018, runtimeMinutes: 149 },
-  "la la land": { matchedTitle: "La La Land", year: 2016, runtimeMinutes: 128 },
-  "whiplash": { matchedTitle: "Whiplash", year: 2014, runtimeMinutes: 107 },
-  "shutter island": { matchedTitle: "Shutter Island", year: 2010, runtimeMinutes: 138 },
-  "django unchained": { matchedTitle: "Django Unchained", year: 2012, runtimeMinutes: 165 },
+  "interstellar": { matchedTitle: "Interstellar", year: 2014, runtimeMinutes: 169 }, "inception": { matchedTitle: "Inception", year: 2010, runtimeMinutes: 148 }, "titanic": { matchedTitle: "Titanic", year: 1997, runtimeMinutes: 195 },
+  "avatar": { matchedTitle: "Avatar", year: 2009, runtimeMinutes: 162 }, "avatar la voie de leau": { matchedTitle: "Avatar : La Voie de l'eau", year: 2022, runtimeMinutes: 192 }, "le fabuleux destin damelie poulain": { matchedTitle: "Le Fabuleux Destin d'Amélie Poulain", year: 2001, runtimeMinutes: 122 },
+  "intouchables": { matchedTitle: "Intouchables", year: 2011, runtimeMinutes: 112 }, "oss 117 le caire nid despions": { matchedTitle: "OSS 117 : Le Caire nid d'espions", year: 2006, runtimeMinutes: 99 }, "the dark knight": { matchedTitle: "The Dark Knight", year: 2008, runtimeMinutes: 152 },
+  "the dark knight rises": { matchedTitle: "The Dark Knight Rises", year: 2012, runtimeMinutes: 165 }, "batman begins": { matchedTitle: "Batman Begins", year: 2005, runtimeMinutes: 140 }, "oppenheimer": { matchedTitle: "Oppenheimer", year: 2023, runtimeMinutes: 180 },
+  "barbie": { matchedTitle: "Barbie", year: 2023, runtimeMinutes: 114 }, "dune": { matchedTitle: "Dune", year: 2021, runtimeMinutes: 155 }, "dune deuxieme partie": { matchedTitle: "Dune : Deuxième Partie", year: 2024, runtimeMinutes: 166 },
+  "gladiator": { matchedTitle: "Gladiator", year: 2000, runtimeMinutes: 155 }, "le seigneur des anneaux la communaute de lanneau": { matchedTitle: "Le Seigneur des anneaux : La Communauté de l'anneau", year: 2001, runtimeMinutes: 178 }, "le seigneur des anneaux les deux tours": { matchedTitle: "Le Seigneur des anneaux : Les Deux Tours", year: 2002, runtimeMinutes: 179 },
+  "le seigneur des anneaux le retour du roi": { matchedTitle: "Le Seigneur des anneaux : Le Retour du Roi", year: 2003, runtimeMinutes: 201 }, "pulp fiction": { matchedTitle: "Pulp Fiction", year: 1994, runtimeMinutes: 154 }, "fight club": { matchedTitle: "Fight Club", year: 1999, runtimeMinutes: 139 },
+  "forrest gump": { matchedTitle: "Forrest Gump", year: 1994, runtimeMinutes: 142 }, "matrix": { matchedTitle: "Matrix", year: 1999, runtimeMinutes: 136 }, "parasite": { matchedTitle: "Parasite", year: 2019, runtimeMinutes: 132 },
+  "joker": { matchedTitle: "Joker", year: 2019, runtimeMinutes: 122 }, "top gun maverick": { matchedTitle: "Top Gun: Maverick", year: 2022, runtimeMinutes: 130 }, "spider man across the spider verse": { matchedTitle: "Spider-Man: Across the Spider-Verse", year: 2023, runtimeMinutes: 140 },
+  "avengers endgame": { matchedTitle: "Avengers: Endgame", year: 2019, runtimeMinutes: 181 }, "avengers infinity war": { matchedTitle: "Avengers: Infinity War", year: 2018, runtimeMinutes: 149 }, "la la land": { matchedTitle: "La La Land", year: 2016, runtimeMinutes: 128 },
+  "whiplash": { matchedTitle: "Whiplash", year: 2014, runtimeMinutes: 107 }, "shutter island": { matchedTitle: "Shutter Island", year: 2010, runtimeMinutes: 138 }, "django unchained": { matchedTitle: "Django Unchained", year: 2012, runtimeMinutes: 165 },
   "1917": { matchedTitle: "1917", year: 2019, runtimeMinutes: 119 },
-  // --- Netflix ---
-  "glass onion": { matchedTitle: "Glass Onion : Une histoire à couteaux tirés", year: 2022, runtimeMinutes: 139 },
-  "a couteaux tires": { matchedTitle: "À couteaux tirés (Knives Out)", year: 2019, runtimeMinutes: 130 },
-  "dont look up": { matchedTitle: "Don't Look Up : Déni cosmique", year: 2021, runtimeMinutes: 138 },
-  "the irishman": { matchedTitle: "The Irishman", year: 2019, runtimeMinutes: 209 },
-  "red notice": { matchedTitle: "Red Notice", year: 2021, runtimeMinutes: 118 },
-  "extraction": { matchedTitle: "Extraction", year: 2020, runtimeMinutes: 116 },
-  "extraction 2": { matchedTitle: "Extraction 2", year: 2023, runtimeMinutes: 122 },
-  "6 underground": { matchedTitle: "6 Underground", year: 2019, runtimeMinutes: 128 },
-  "bird box": { matchedTitle: "Bird Box", year: 2018, runtimeMinutes: 124 },
-  "roma": { matchedTitle: "Roma", year: 2018, runtimeMinutes: 135 },
-  "murder mystery": { matchedTitle: "Murder Mystery", year: 2019, runtimeMinutes: 97 },
-  "enola holmes": { matchedTitle: "Enola Holmes", year: 2020, runtimeMinutes: 123 },
+  "glass onion": { matchedTitle: "Glass Onion : Une histoire à couteaux tirés", year: 2022, runtimeMinutes: 139 }, "a couteaux tires": { matchedTitle: "À couteaux tirés (Knives Out)", year: 2019, runtimeMinutes: 130 }, "dont look up": { matchedTitle: "Don't Look Up : Déni cosmique", year: 2021, runtimeMinutes: 138 },
+  "the irishman": { matchedTitle: "The Irishman", year: 2019, runtimeMinutes: 209 }, "red notice": { matchedTitle: "Red Notice", year: 2021, runtimeMinutes: 118 }, "extraction": { matchedTitle: "Extraction", year: 2020, runtimeMinutes: 116 },
+  "extraction 2": { matchedTitle: "Extraction 2", year: 2023, runtimeMinutes: 122 }, "6 underground": { matchedTitle: "6 Underground", year: 2019, runtimeMinutes: 128 }, "bird box": { matchedTitle: "Bird Box", year: 2018, runtimeMinutes: 124 },
+  "roma": { matchedTitle: "Roma", year: 2018, runtimeMinutes: 135 }, "murder mystery": { matchedTitle: "Murder Mystery", year: 2019, runtimeMinutes: 97 }, "enola holmes": { matchedTitle: "Enola Holmes", year: 2020, runtimeMinutes: 123 },
   "the gray man": { matchedTitle: "The Gray Man", year: 2022, runtimeMinutes: 129 },
-  // --- Prime Video ---
-  "air": { matchedTitle: "Air", year: 2023, runtimeMinutes: 111 },
-  "the tomorrow war": { matchedTitle: "The Tomorrow War", year: 2021, runtimeMinutes: 140 },
-  "the beekeeper": { matchedTitle: "The Beekeeper", year: 2024, runtimeMinutes: 105 },
-  "road house": { matchedTitle: "Road House", year: 2024, runtimeMinutes: 121 },
-  "borderlands": { matchedTitle: "Borderlands", year: 2024, runtimeMinutes: 101 },
-  // --- Disney+ / Pixar / Marvel / Star Wars ---
-  "le roi lion": { matchedTitle: "Le Roi Lion", year: 1994, runtimeMinutes: 88 },
-  "le roi": { matchedTitle: "Le Roi (The King)", year: 2019, runtimeMinutes: 140 },
-  "the king": { matchedTitle: "Le Roi (The King)", year: 2019, runtimeMinutes: 140 },
-  "frozen la reine des neiges": { matchedTitle: "La Reine des Neiges", year: 2013, runtimeMinutes: 102 },
-  "la reine des neiges 2": { matchedTitle: "La Reine des Neiges 2", year: 2019, runtimeMinutes: 103 },
-  "vaiana": { matchedTitle: "Vaiana", year: 2016, runtimeMinutes: 107 },
-  "encanto": { matchedTitle: "Encanto", year: 2021, runtimeMinutes: 102 },
-  "coco": { matchedTitle: "Coco", year: 2017, runtimeMinutes: 105 },
-  "toy story": { matchedTitle: "Toy Story", year: 1995, runtimeMinutes: 81 },
-  "toy story 3": { matchedTitle: "Toy Story 3", year: 2010, runtimeMinutes: 103 },
-  "toy story 4": { matchedTitle: "Toy Story 4", year: 2019, runtimeMinutes: 100 },
-  "le monde de nemo": { matchedTitle: "Le Monde de Nemo", year: 2003, runtimeMinutes: 100 },
-  "zootopie": { matchedTitle: "Zootopie", year: 2016, runtimeMinutes: 108 },
-  "vice versa": { matchedTitle: "Vice-Versa", year: 2015, runtimeMinutes: 95 },
-  "vice versa 2": { matchedTitle: "Vice-Versa 2", year: 2024, runtimeMinutes: 96 },
-  "luca": { matchedTitle: "Luca", year: 2021, runtimeMinutes: 95 },
-  "alerte rouge": { matchedTitle: "Alerte Rouge (Turning Red)", year: 2022, runtimeMinutes: 100 },
-  "soul": { matchedTitle: "Soul", year: 2020, runtimeMinutes: 100 },
-  "raya et le dernier dragon": { matchedTitle: "Raya et le Dernier Dragon", year: 2021, runtimeMinutes: 107 },
-  "iron man": { matchedTitle: "Iron Man", year: 2008, runtimeMinutes: 126 },
-  "black panther": { matchedTitle: "Black Panther", year: 2018, runtimeMinutes: 134 },
-  "les gardiens de la galaxie": { matchedTitle: "Les Gardiens de la Galaxie", year: 2014, runtimeMinutes: 121 },
-  "doctor strange": { matchedTitle: "Doctor Strange", year: 2016, runtimeMinutes: 115 },
-  "spider man no way home": { matchedTitle: "Spider-Man: No Way Home", year: 2021, runtimeMinutes: 148 },
-  "star wars un nouvel espoir": { matchedTitle: "Star Wars : Un nouvel espoir", year: 1977, runtimeMinutes: 121 },
-  "star wars lempire contre attaque": { matchedTitle: "Star Wars : L'Empire contre-attaque", year: 1980, runtimeMinutes: 124 },
-  "star wars le reveil de la force": { matchedTitle: "Star Wars : Le Réveil de la Force", year: 2015, runtimeMinutes: 138 },
+  "air": { matchedTitle: "Air", year: 2023, runtimeMinutes: 111 }, "the tomorrow war": { matchedTitle: "The Tomorrow War", year: 2021, runtimeMinutes: 140 }, "the beekeeper": { matchedTitle: "The Beekeeper", year: 2024, runtimeMinutes: 105 },
+  "road house": { matchedTitle: "Road House", year: 2024, runtimeMinutes: 121 }, "borderlands": { matchedTitle: "Borderlands", year: 2024, runtimeMinutes: 101 },
+  "le roi lion": { matchedTitle: "Le Roi Lion", year: 1994, runtimeMinutes: 88 }, "le roi": { matchedTitle: "Le Roi (The King)", year: 2019, runtimeMinutes: 140 }, "the king": { matchedTitle: "Le Roi (The King)", year: 2019, runtimeMinutes: 140 },
+  "frozen la reine des neiges": { matchedTitle: "La Reine des Neiges", year: 2013, runtimeMinutes: 102 }, "la reine des neiges 2": { matchedTitle: "La Reine des Neiges 2", year: 2019, runtimeMinutes: 103 }, "vaiana": { matchedTitle: "Vaiana", year: 2016, runtimeMinutes: 107 },
+  "encanto": { matchedTitle: "Encanto", year: 2021, runtimeMinutes: 102 }, "coco": { matchedTitle: "Coco", year: 2017, runtimeMinutes: 105 }, "toy story": { matchedTitle: "Toy Story", year: 1995, runtimeMinutes: 81 },
+  "toy story 3": { matchedTitle: "Toy Story 3", year: 2010, runtimeMinutes: 103 }, "toy story 4": { matchedTitle: "Toy Story 4", year: 2019, runtimeMinutes: 100 }, "le monde de nemo": { matchedTitle: "Le Monde de Nemo", year: 2003, runtimeMinutes: 100 },
+  "zootopie": { matchedTitle: "Zootopie", year: 2016, runtimeMinutes: 108 }, "vice versa": { matchedTitle: "Vice-Versa", year: 2015, runtimeMinutes: 95 }, "vice versa 2": { matchedTitle: "Vice-Versa 2", year: 2024, runtimeMinutes: 96 },
+  "luca": { matchedTitle: "Luca", year: 2021, runtimeMinutes: 95 }, "alerte rouge": { matchedTitle: "Alerte Rouge (Turning Red)", year: 2022, runtimeMinutes: 100 }, "soul": { matchedTitle: "Soul", year: 2020, runtimeMinutes: 100 },
+  "raya et le dernier dragon": { matchedTitle: "Raya et le Dernier Dragon", year: 2021, runtimeMinutes: 107 }, "iron man": { matchedTitle: "Iron Man", year: 2008, runtimeMinutes: 126 }, "black panther": { matchedTitle: "Black Panther", year: 2018, runtimeMinutes: 134 },
+  "les gardiens de la galaxie": { matchedTitle: "Les Gardiens de la Galaxie", year: 2014, runtimeMinutes: 121 }, "doctor strange": { matchedTitle: "Doctor Strange", year: 2016, runtimeMinutes: 115 }, "spider man no way home": { matchedTitle: "Spider-Man: No Way Home", year: 2021, runtimeMinutes: 148 },
+  "star wars un nouvel espoir": { matchedTitle: "Star Wars : Un nouvel espoir", year: 1977, runtimeMinutes: 121 }, "star wars lempire contre attaque": { matchedTitle: "Star Wars : L'Empire contre-attaque", year: 1980, runtimeMinutes: 124 }, "star wars le reveil de la force": { matchedTitle: "Star Wars : Le Réveil de la Force", year: 2015, runtimeMinutes: 138 },
 };
-
   var KNOWN_SERIES = {
-  "the office": { matchedTitle: "The Office (US)", episodeMinutes: 22, totalEpisodes: 201, totalSeasons: 9, totalMinutes: 4440 },
-  "the office uk": { matchedTitle: "The Office (UK)", episodeMinutes: 29, totalEpisodes: 14, totalSeasons: 2 },
-  "friends": { matchedTitle: "Friends", episodeMinutes: 22, totalEpisodes: 236, totalSeasons: 10, totalMinutes: 5320 },
-  "breaking bad": { matchedTitle: "Breaking Bad", episodeMinutes: 47, totalEpisodes: 62, totalSeasons: 5, totalMinutes: 2905 },
-  "better call saul": { matchedTitle: "Better Call Saul", episodeMinutes: 46, totalEpisodes: 63, totalSeasons: 6 },
-  "game of thrones": { matchedTitle: "Game of Thrones", episodeMinutes: 57, totalEpisodes: 73, totalSeasons: 8, totalMinutes: 4220 },
-  "stranger things": { matchedTitle: "Stranger Things", episodeMinutes: 51, totalEpisodes: 42, totalSeasons: 4 },
-  "la casa de papel": { matchedTitle: "La Casa de Papel", episodeMinutes: 50, totalEpisodes: 41, totalSeasons: 5 },
-  "money heist": { matchedTitle: "La Casa de Papel (Money Heist)", episodeMinutes: 50, totalEpisodes: 41, totalSeasons: 5 },
-  "dark": { matchedTitle: "Dark", episodeMinutes: 55, totalEpisodes: 26, totalSeasons: 3 },
-  "narcos": { matchedTitle: "Narcos", episodeMinutes: 49, totalEpisodes: 30, totalSeasons: 3 },
-  "the witcher": { matchedTitle: "The Witcher", episodeMinutes: 60, totalEpisodes: 24, totalSeasons: 3 },
-  "the mandalorian": { matchedTitle: "The Mandalorian", episodeMinutes: 38, totalEpisodes: 24, totalSeasons: 3 },
-  "house of cards": { matchedTitle: "House of Cards", episodeMinutes: 51, totalEpisodes: 73, totalSeasons: 6 },
-  "the boys": { matchedTitle: "The Boys", episodeMinutes: 60, totalEpisodes: 32, totalSeasons: 4 },
-  "chernobyl": { matchedTitle: "Chernobyl", episodeMinutes: 63, totalEpisodes: 5, totalSeasons: 1 },
-  "sherlock": { matchedTitle: "Sherlock", episodeMinutes: 88, totalEpisodes: 13, totalSeasons: 4 },
-  "peaky blinders": { matchedTitle: "Peaky Blinders", episodeMinutes: 58, totalEpisodes: 36, totalSeasons: 6 },
-  "fargo": { matchedTitle: "Fargo", episodeMinutes: 51, totalEpisodes: 51, totalSeasons: 5 },
-  "true detective": { matchedTitle: "True Detective", episodeMinutes: 55, totalEpisodes: 33, totalSeasons: 4 },
-  "rick and morty": { matchedTitle: "Rick and Morty", episodeMinutes: 22, totalEpisodes: 71, totalSeasons: 7 },
-  "rick et morty": { matchedTitle: "Rick and Morty", episodeMinutes: 22, totalEpisodes: 71, totalSeasons: 7 },
-  "greys anatomy": { matchedTitle: "Grey's Anatomy", episodeMinutes: 43, totalEpisodes: 431, totalSeasons: 20 },
-  "lupin": { matchedTitle: "Lupin", episodeMinutes: 47, totalEpisodes: 20, totalSeasons: 3 },
-  "the crown": { matchedTitle: "The Crown", episodeMinutes: 57, totalEpisodes: 60, totalSeasons: 6 },
-  "succession": { matchedTitle: "Succession", episodeMinutes: 55, totalEpisodes: 39, totalSeasons: 4 },
-  "the walking dead": { matchedTitle: "The Walking Dead", episodeMinutes: 44, totalEpisodes: 177, totalSeasons: 11 },
-  "how i met your mother": { matchedTitle: "How I Met Your Mother", episodeMinutes: 22, totalEpisodes: 208, totalSeasons: 9 },
-  "the big bang theory": { matchedTitle: "The Big Bang Theory", episodeMinutes: 20, totalEpisodes: 279, totalSeasons: 12 },
-  "brooklyn nine nine": { matchedTitle: "Brooklyn Nine-Nine", episodeMinutes: 22, totalEpisodes: 153, totalSeasons: 8 },
-  "vikings": { matchedTitle: "Vikings", episodeMinutes: 44, totalEpisodes: 89, totalSeasons: 6 },
-  "outer banks": { matchedTitle: "Outer Banks", episodeMinutes: 50, totalEpisodes: 30, totalSeasons: 4 },
-  "euphoria": { matchedTitle: "Euphoria", episodeMinutes: 55, totalEpisodes: 18, totalSeasons: 2 },
-  // --- Netflix ---
-  "squid game": { matchedTitle: "Squid Game", episodeMinutes: 50, totalEpisodes: 22, totalSeasons: 3, totalMinutes: 1100 },
-  "ozark": { matchedTitle: "Ozark", episodeMinutes: 60, totalEpisodes: 44, totalSeasons: 4 },
-  "the umbrella academy": { matchedTitle: "The Umbrella Academy", episodeMinutes: 55, totalEpisodes: 40, totalSeasons: 4 },
-  "you": { matchedTitle: "You", episodeMinutes: 47, totalEpisodes: 50, totalSeasons: 5 },
-  "bridgerton": { matchedTitle: "Bridgerton", episodeMinutes: 60, totalEpisodes: 28, totalSeasons: 3 },
-  "emily in paris": { matchedTitle: "Emily in Paris", episodeMinutes: 28, totalEpisodes: 40, totalSeasons: 4 },
-  "cobra kai": { matchedTitle: "Cobra Kai", episodeMinutes: 30, totalEpisodes: 65, totalSeasons: 6 },
-  "the queens gambit": { matchedTitle: "Le Jeu de la Dame", episodeMinutes: 57, totalEpisodes: 7, totalSeasons: 1 },
-  "sex education": { matchedTitle: "Sex Education", episodeMinutes: 50, totalEpisodes: 33, totalSeasons: 4 },
-  "elite": { matchedTitle: "Élite", episodeMinutes: 50, totalEpisodes: 64, totalSeasons: 8 },
-  "beef": { matchedTitle: "Beef", episodeMinutes: 35, totalEpisodes: 10, totalSeasons: 1 },
-  "wednesday": { matchedTitle: "Wednesday", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 },
-  "mercredi": { matchedTitle: "Mercredi (Wednesday)", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 },
-  "the last of us": { matchedTitle: "The Last of Us", episodeMinutes: 55, totalEpisodes: 16, totalSeasons: 2 },
-  // --- Prime Video ---
-  "the marvelous mrs maisel": { matchedTitle: "The Marvelous Mrs. Maisel", episodeMinutes: 55, totalEpisodes: 43, totalSeasons: 5 },
-  "jack ryan": { matchedTitle: "Jack Ryan", episodeMinutes: 50, totalEpisodes: 32, totalSeasons: 4 },
-  "the wheel of time": { matchedTitle: "The Wheel of Time", episodeMinutes: 55, totalEpisodes: 24, totalSeasons: 3 },
-  "fallout": { matchedTitle: "Fallout", episodeMinutes: 60, totalEpisodes: 8, totalSeasons: 1 },
-  "reacher": { matchedTitle: "Reacher", episodeMinutes: 48, totalEpisodes: 24, totalSeasons: 3 },
-  "the rings of power": { matchedTitle: "Le Seigneur des Anneaux : Les Anneaux de Pouvoir", episodeMinutes: 65, totalEpisodes: 16, totalSeasons: 2 },
-  "fleabag": { matchedTitle: "Fleabag", episodeMinutes: 26, totalEpisodes: 12, totalSeasons: 2 },
-  "invincible": { matchedTitle: "Invincible", episodeMinutes: 48, totalEpisodes: 24, totalSeasons: 3 },
-  "good omens": { matchedTitle: "Good Omens", episodeMinutes: 50, totalEpisodes: 12, totalSeasons: 2 },
-  // --- Disney+ / Marvel / Star Wars ---
-  "wandavision": { matchedTitle: "WandaVision", episodeMinutes: 35, totalEpisodes: 9, totalSeasons: 1 },
-  "loki": { matchedTitle: "Loki", episodeMinutes: 47, totalEpisodes: 12, totalSeasons: 2 },
-  "ahsoka": { matchedTitle: "Ahsoka", episodeMinutes: 50, totalEpisodes: 8, totalSeasons: 1 },
-  "obi wan kenobi": { matchedTitle: "Obi-Wan Kenobi", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 },
-  "she hulk": { matchedTitle: "She-Hulk : Avocate", episodeMinutes: 35, totalEpisodes: 9, totalSeasons: 1 },
-  "moon knight": { matchedTitle: "Moon Knight", episodeMinutes: 48, totalEpisodes: 6, totalSeasons: 1 },
-  "hawkeye": { matchedTitle: "Hawkeye", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 },
-  "falcon et le soldat de lhiver": { matchedTitle: "Falcon et le Soldat de l'Hiver", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 },
-  "andor": { matchedTitle: "Andor", episodeMinutes: 42, totalEpisodes: 24, totalSeasons: 2 },
-  "the bad batch": { matchedTitle: "Star Wars: The Bad Batch", episodeMinutes: 30, totalEpisodes: 47, totalSeasons: 3 },
-  "the mandalorian saison": { matchedTitle: "The Mandalorian", episodeMinutes: 38, totalEpisodes: 24, totalSeasons: 3 },
-  // --- ajouts issus de l'import IMDb (estimations basées sur des données générales, à vérifier au besoin) ---
-  "animal kingdom": { matchedTitle: "Animal Kingdom", episodeMinutes: 44, totalEpisodes: 60, totalSeasons: 6 },
-  "my hero academia": { matchedTitle: "My Hero Academia", episodeMinutes: 24, totalEpisodes: 159, totalSeasons: 7 },
-  "naruto": { matchedTitle: "Naruto", episodeMinutes: 23, totalEpisodes: 220, totalSeasons: 9 },
-  "jujutsu kaisen": { matchedTitle: "Jujutsu Kaisen", episodeMinutes: 24, totalEpisodes: 47, totalSeasons: 2 },
-  "one piece": { matchedTitle: "One Piece (série live action)", episodeMinutes: 55, totalEpisodes: 8, totalSeasons: 1 },
-  "killing eve": { matchedTitle: "Killing Eve", episodeMinutes: 43, totalEpisodes: 32, totalSeasons: 4 },
-  "the chosen": { matchedTitle: "The Chosen", episodeMinutes: 50, totalEpisodes: 40, totalSeasons: 5 },
-  "one punch man": { matchedTitle: "One Punch Man", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
-  "alice in borderland": { matchedTitle: "Alice in Borderland", episodeMinutes: 55, totalEpisodes: 17, totalSeasons: 2 },
-  "sense8": { matchedTitle: "Sense8", episodeMinutes: 60, totalEpisodes: 23, totalSeasons: 2 },
-  "severance": { matchedTitle: "Severance", episodeMinutes: 52, totalEpisodes: 19, totalSeasons: 2 },
-  "the white lotus": { matchedTitle: "The White Lotus", episodeMinutes: 58, totalEpisodes: 19, totalSeasons: 3 },
-  "silo": { matchedTitle: "Silo", episodeMinutes: 50, totalEpisodes: 20, totalSeasons: 2 },
-  "black mirror": { matchedTitle: "Black Mirror", episodeMinutes: 55, totalEpisodes: 28, totalSeasons: 7 },
-  "resident alien": { matchedTitle: "Resident Alien", episodeMinutes: 42, totalEpisodes: 50, totalSeasons: 4 },
-  "frieren": { matchedTitle: "Frieren", episodeMinutes: 24, totalEpisodes: 28, totalSeasons: 1 },
-  "overlord": { matchedTitle: "Overlord", episodeMinutes: 24, totalEpisodes: 52, totalSeasons: 4 },
-  "tokyo ghoul": { matchedTitle: "Tokyo Ghoul", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
-  "blue period": { matchedTitle: "Blue Period", episodeMinutes: 24, totalEpisodes: 12, totalSeasons: 1 },
-  "black clover": { matchedTitle: "Black Clover", episodeMinutes: 24, totalEpisodes: 170, totalSeasons: 1 },
-  "dorohedoro": { matchedTitle: "Dorohedoro", episodeMinutes: 24, totalEpisodes: 12, totalSeasons: 1 },
-  "blue lock": { matchedTitle: "Blue Lock", episodeMinutes: 24, totalEpisodes: 35, totalSeasons: 2 },
-  "my dress up darling": { matchedTitle: "My Dress-Up Darling", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
-  "dandadan": { matchedTitle: "Dandadan", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
-  "sakamoto days": { matchedTitle: "Sakamoto Days", episodeMinutes: 24, totalEpisodes: 11, totalSeasons: 1 },
-  "solar opposites": { matchedTitle: "Solar Opposites", episodeMinutes: 22, totalEpisodes: 47, totalSeasons: 5 },
-  "altered carbon": { matchedTitle: "Altered Carbon", episodeMinutes: 57, totalEpisodes: 18, totalSeasons: 2 },
-  "future man": { matchedTitle: "Future Man", episodeMinutes: 28, totalEpisodes: 39, totalSeasons: 3 },
-  "lost les disparus": { matchedTitle: "Lost : Les Disparus", episodeMinutes: 43, totalEpisodes: 121, totalSeasons: 6 },
-  "kuroko no basuke": { matchedTitle: "Kuroko no Basuke", episodeMinutes: 24, totalEpisodes: 75, totalSeasons: 3 },
-  "my name": { matchedTitle: "My Name", episodeMinutes: 55, totalEpisodes: 8, totalSeasons: 1 },
-  "mask girl": { matchedTitle: "Mask Girl", episodeMinutes: 55, totalEpisodes: 7, totalSeasons: 1 },
-  "ghosts fantomes a la maison": { matchedTitle: "Ghosts : Fantômes à la maison", episodeMinutes: 22, totalEpisodes: 76, totalSeasons: 4 },
-  "hoops": { matchedTitle: "Hoops", episodeMinutes: 26, totalEpisodes: 10, totalSeasons: 1 },
-  "devil may cry": { matchedTitle: "Devil May Cry", episodeMinutes: 37, totalEpisodes: 8, totalSeasons: 1 },
-  "dead boy detectives": { matchedTitle: "Dead Boy Detectives", episodeMinutes: 50, totalEpisodes: 8, totalSeasons: 1 },
-  "the recruit": { matchedTitle: "The Recruit", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 },
-  "fire country pompiers sur appel": { matchedTitle: "Fire Country : Pompiers sur appel", episodeMinutes: 43, totalEpisodes: 70, totalSeasons: 4 },
-  "how to sell drugs online fast": { matchedTitle: "How to Sell Drugs Online (Fast)", episodeMinutes: 35, totalEpisodes: 18, totalSeasons: 3 },
+  "the office": { matchedTitle: "The Office (US)", episodeMinutes: 22, totalEpisodes: 201, totalSeasons: 9, totalMinutes: 4440 }, "the office uk": { matchedTitle: "The Office (UK)", episodeMinutes: 29, totalEpisodes: 14, totalSeasons: 2 }, "friends": { matchedTitle: "Friends", episodeMinutes: 22, totalEpisodes: 236, totalSeasons: 10, totalMinutes: 5320 },
+  "breaking bad": { matchedTitle: "Breaking Bad", episodeMinutes: 47, totalEpisodes: 62, totalSeasons: 5, totalMinutes: 2905 }, "better call saul": { matchedTitle: "Better Call Saul", episodeMinutes: 46, totalEpisodes: 63, totalSeasons: 6 }, "game of thrones": { matchedTitle: "Game of Thrones", episodeMinutes: 57, totalEpisodes: 73, totalSeasons: 8, totalMinutes: 4220 },
+  "stranger things": { matchedTitle: "Stranger Things", episodeMinutes: 51, totalEpisodes: 42, totalSeasons: 4 }, "la casa de papel": { matchedTitle: "La Casa de Papel", episodeMinutes: 50, totalEpisodes: 41, totalSeasons: 5 }, "money heist": { matchedTitle: "La Casa de Papel (Money Heist)", episodeMinutes: 50, totalEpisodes: 41, totalSeasons: 5 },
+  "dark": { matchedTitle: "Dark", episodeMinutes: 55, totalEpisodes: 26, totalSeasons: 3 }, "narcos": { matchedTitle: "Narcos", episodeMinutes: 49, totalEpisodes: 30, totalSeasons: 3 }, "the witcher": { matchedTitle: "The Witcher", episodeMinutes: 60, totalEpisodes: 24, totalSeasons: 3 },
+  "the mandalorian": { matchedTitle: "The Mandalorian", episodeMinutes: 38, totalEpisodes: 24, totalSeasons: 3 }, "house of cards": { matchedTitle: "House of Cards", episodeMinutes: 51, totalEpisodes: 73, totalSeasons: 6 }, "the boys": { matchedTitle: "The Boys", episodeMinutes: 60, totalEpisodes: 32, totalSeasons: 4 },
+  "chernobyl": { matchedTitle: "Chernobyl", episodeMinutes: 63, totalEpisodes: 5, totalSeasons: 1 }, "sherlock": { matchedTitle: "Sherlock", episodeMinutes: 88, totalEpisodes: 13, totalSeasons: 4 }, "peaky blinders": { matchedTitle: "Peaky Blinders", episodeMinutes: 58, totalEpisodes: 36, totalSeasons: 6 },
+  "fargo": { matchedTitle: "Fargo", episodeMinutes: 51, totalEpisodes: 51, totalSeasons: 5 }, "true detective": { matchedTitle: "True Detective", episodeMinutes: 55, totalEpisodes: 33, totalSeasons: 4 }, "rick and morty": { matchedTitle: "Rick and Morty", episodeMinutes: 22, totalEpisodes: 71, totalSeasons: 7 },
+  "rick et morty": { matchedTitle: "Rick and Morty", episodeMinutes: 22, totalEpisodes: 71, totalSeasons: 7 }, "greys anatomy": { matchedTitle: "Grey's Anatomy", episodeMinutes: 43, totalEpisodes: 431, totalSeasons: 20 }, "lupin": { matchedTitle: "Lupin", episodeMinutes: 47, totalEpisodes: 20, totalSeasons: 3 },
+  "the crown": { matchedTitle: "The Crown", episodeMinutes: 57, totalEpisodes: 60, totalSeasons: 6 }, "succession": { matchedTitle: "Succession", episodeMinutes: 55, totalEpisodes: 39, totalSeasons: 4 }, "the walking dead": { matchedTitle: "The Walking Dead", episodeMinutes: 44, totalEpisodes: 177, totalSeasons: 11 },
+  "how i met your mother": { matchedTitle: "How I Met Your Mother", episodeMinutes: 22, totalEpisodes: 208, totalSeasons: 9 }, "the big bang theory": { matchedTitle: "The Big Bang Theory", episodeMinutes: 20, totalEpisodes: 279, totalSeasons: 12 }, "brooklyn nine nine": { matchedTitle: "Brooklyn Nine-Nine", episodeMinutes: 22, totalEpisodes: 153, totalSeasons: 8 },
+  "vikings": { matchedTitle: "Vikings", episodeMinutes: 44, totalEpisodes: 89, totalSeasons: 6 }, "outer banks": { matchedTitle: "Outer Banks", episodeMinutes: 50, totalEpisodes: 30, totalSeasons: 4 }, "euphoria": { matchedTitle: "Euphoria", episodeMinutes: 55, totalEpisodes: 18, totalSeasons: 2 },
+  "squid game": { matchedTitle: "Squid Game", episodeMinutes: 50, totalEpisodes: 22, totalSeasons: 3, totalMinutes: 1100 }, "ozark": { matchedTitle: "Ozark", episodeMinutes: 60, totalEpisodes: 44, totalSeasons: 4 }, "the umbrella academy": { matchedTitle: "The Umbrella Academy", episodeMinutes: 55, totalEpisodes: 40, totalSeasons: 4 },
+  "you": { matchedTitle: "You", episodeMinutes: 47, totalEpisodes: 50, totalSeasons: 5 }, "bridgerton": { matchedTitle: "Bridgerton", episodeMinutes: 60, totalEpisodes: 28, totalSeasons: 3 }, "emily in paris": { matchedTitle: "Emily in Paris", episodeMinutes: 28, totalEpisodes: 40, totalSeasons: 4 },
+  "cobra kai": { matchedTitle: "Cobra Kai", episodeMinutes: 30, totalEpisodes: 65, totalSeasons: 6 }, "the queens gambit": { matchedTitle: "Le Jeu de la Dame", episodeMinutes: 57, totalEpisodes: 7, totalSeasons: 1 }, "sex education": { matchedTitle: "Sex Education", episodeMinutes: 50, totalEpisodes: 33, totalSeasons: 4 },
+  "elite": { matchedTitle: "Élite", episodeMinutes: 50, totalEpisodes: 64, totalSeasons: 8 }, "beef": { matchedTitle: "Beef", episodeMinutes: 35, totalEpisodes: 10, totalSeasons: 1 }, "wednesday": { matchedTitle: "Wednesday", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 },
+  "mercredi": { matchedTitle: "Mercredi (Wednesday)", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 }, "the last of us": { matchedTitle: "The Last of Us", episodeMinutes: 55, totalEpisodes: 16, totalSeasons: 2 },
+  "the marvelous mrs maisel": { matchedTitle: "The Marvelous Mrs. Maisel", episodeMinutes: 55, totalEpisodes: 43, totalSeasons: 5 }, "jack ryan": { matchedTitle: "Jack Ryan", episodeMinutes: 50, totalEpisodes: 32, totalSeasons: 4 }, "the wheel of time": { matchedTitle: "The Wheel of Time", episodeMinutes: 55, totalEpisodes: 24, totalSeasons: 3 },
+  "fallout": { matchedTitle: "Fallout", episodeMinutes: 60, totalEpisodes: 8, totalSeasons: 1 }, "reacher": { matchedTitle: "Reacher", episodeMinutes: 48, totalEpisodes: 24, totalSeasons: 3 }, "the rings of power": { matchedTitle: "Le Seigneur des Anneaux : Les Anneaux de Pouvoir", episodeMinutes: 65, totalEpisodes: 16, totalSeasons: 2 },
+  "fleabag": { matchedTitle: "Fleabag", episodeMinutes: 26, totalEpisodes: 12, totalSeasons: 2 }, "invincible": { matchedTitle: "Invincible", episodeMinutes: 48, totalEpisodes: 24, totalSeasons: 3 }, "good omens": { matchedTitle: "Good Omens", episodeMinutes: 50, totalEpisodes: 12, totalSeasons: 2 },
+  "wandavision": { matchedTitle: "WandaVision", episodeMinutes: 35, totalEpisodes: 9, totalSeasons: 1 }, "loki": { matchedTitle: "Loki", episodeMinutes: 47, totalEpisodes: 12, totalSeasons: 2 }, "ahsoka": { matchedTitle: "Ahsoka", episodeMinutes: 50, totalEpisodes: 8, totalSeasons: 1 },
+  "obi wan kenobi": { matchedTitle: "Obi-Wan Kenobi", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 }, "she hulk": { matchedTitle: "She-Hulk : Avocate", episodeMinutes: 35, totalEpisodes: 9, totalSeasons: 1 }, "moon knight": { matchedTitle: "Moon Knight", episodeMinutes: 48, totalEpisodes: 6, totalSeasons: 1 },
+  "hawkeye": { matchedTitle: "Hawkeye", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 }, "falcon et le soldat de lhiver": { matchedTitle: "Falcon et le Soldat de l'Hiver", episodeMinutes: 45, totalEpisodes: 6, totalSeasons: 1 }, "andor": { matchedTitle: "Andor", episodeMinutes: 42, totalEpisodes: 24, totalSeasons: 2 },
+  "the bad batch": { matchedTitle: "Star Wars: The Bad Batch", episodeMinutes: 30, totalEpisodes: 47, totalSeasons: 3 }, "the mandalorian saison": { matchedTitle: "The Mandalorian", episodeMinutes: 38, totalEpisodes: 24, totalSeasons: 3 },
+  "animal kingdom": { matchedTitle: "Animal Kingdom", episodeMinutes: 44, totalEpisodes: 60, totalSeasons: 6 }, "my hero academia": { matchedTitle: "My Hero Academia", episodeMinutes: 24, totalEpisodes: 159, totalSeasons: 7 }, "naruto": { matchedTitle: "Naruto", episodeMinutes: 23, totalEpisodes: 220, totalSeasons: 9 },
+  "jujutsu kaisen": { matchedTitle: "Jujutsu Kaisen", episodeMinutes: 24, totalEpisodes: 47, totalSeasons: 2 }, "one piece": { matchedTitle: "One Piece (série live action)", episodeMinutes: 55, totalEpisodes: 8, totalSeasons: 1 }, "killing eve": { matchedTitle: "Killing Eve", episodeMinutes: 43, totalEpisodes: 32, totalSeasons: 4 },
+  "the chosen": { matchedTitle: "The Chosen", episodeMinutes: 50, totalEpisodes: 40, totalSeasons: 5 }, "one punch man": { matchedTitle: "One Punch Man", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 }, "alice in borderland": { matchedTitle: "Alice in Borderland", episodeMinutes: 55, totalEpisodes: 17, totalSeasons: 2 },
+  "sense8": { matchedTitle: "Sense8", episodeMinutes: 60, totalEpisodes: 23, totalSeasons: 2 }, "severance": { matchedTitle: "Severance", episodeMinutes: 52, totalEpisodes: 19, totalSeasons: 2 }, "the white lotus": { matchedTitle: "The White Lotus", episodeMinutes: 58, totalEpisodes: 19, totalSeasons: 3 },
+  "silo": { matchedTitle: "Silo", episodeMinutes: 50, totalEpisodes: 20, totalSeasons: 2 }, "black mirror": { matchedTitle: "Black Mirror", episodeMinutes: 55, totalEpisodes: 28, totalSeasons: 7 }, "resident alien": { matchedTitle: "Resident Alien", episodeMinutes: 42, totalEpisodes: 50, totalSeasons: 4 },
+  "frieren": { matchedTitle: "Frieren", episodeMinutes: 24, totalEpisodes: 28, totalSeasons: 1 }, "overlord": { matchedTitle: "Overlord", episodeMinutes: 24, totalEpisodes: 52, totalSeasons: 4 }, "tokyo ghoul": { matchedTitle: "Tokyo Ghoul", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
+  "blue period": { matchedTitle: "Blue Period", episodeMinutes: 24, totalEpisodes: 12, totalSeasons: 1 }, "black clover": { matchedTitle: "Black Clover", episodeMinutes: 24, totalEpisodes: 170, totalSeasons: 1 }, "dorohedoro": { matchedTitle: "Dorohedoro", episodeMinutes: 24, totalEpisodes: 12, totalSeasons: 1 },
+  "blue lock": { matchedTitle: "Blue Lock", episodeMinutes: 24, totalEpisodes: 35, totalSeasons: 2 }, "my dress up darling": { matchedTitle: "My Dress-Up Darling", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 }, "dandadan": { matchedTitle: "Dandadan", episodeMinutes: 24, totalEpisodes: 24, totalSeasons: 2 },
+  "sakamoto days": { matchedTitle: "Sakamoto Days", episodeMinutes: 24, totalEpisodes: 11, totalSeasons: 1 }, "solar opposites": { matchedTitle: "Solar Opposites", episodeMinutes: 22, totalEpisodes: 47, totalSeasons: 5 }, "altered carbon": { matchedTitle: "Altered Carbon", episodeMinutes: 57, totalEpisodes: 18, totalSeasons: 2 },
+  "future man": { matchedTitle: "Future Man", episodeMinutes: 28, totalEpisodes: 39, totalSeasons: 3 }, "lost les disparus": { matchedTitle: "Lost : Les Disparus", episodeMinutes: 43, totalEpisodes: 121, totalSeasons: 6 }, "kuroko no basuke": { matchedTitle: "Kuroko no Basuke", episodeMinutes: 24, totalEpisodes: 75, totalSeasons: 3 },
+  "my name": { matchedTitle: "My Name", episodeMinutes: 55, totalEpisodes: 8, totalSeasons: 1 }, "mask girl": { matchedTitle: "Mask Girl", episodeMinutes: 55, totalEpisodes: 7, totalSeasons: 1 }, "ghosts fantomes a la maison": { matchedTitle: "Ghosts : Fantômes à la maison", episodeMinutes: 22, totalEpisodes: 76, totalSeasons: 4 },
+  "hoops": { matchedTitle: "Hoops", episodeMinutes: 26, totalEpisodes: 10, totalSeasons: 1 }, "devil may cry": { matchedTitle: "Devil May Cry", episodeMinutes: 37, totalEpisodes: 8, totalSeasons: 1 }, "dead boy detectives": { matchedTitle: "Dead Boy Detectives", episodeMinutes: 50, totalEpisodes: 8, totalSeasons: 1 },
+  "the recruit": { matchedTitle: "The Recruit", episodeMinutes: 50, totalEpisodes: 16, totalSeasons: 2 }, "fire country pompiers sur appel": { matchedTitle: "Fire Country : Pompiers sur appel", episodeMinutes: 43, totalEpisodes: 70, totalSeasons: 4 }, "how to sell drugs online fast": { matchedTitle: "How to Sell Drugs Online (Fast)", episodeMinutes: 35, totalEpisodes: 18, totalSeasons: 3 },
 };
-
   function normalizeKey(str) {
     return str
       .normalize("NFD")
@@ -378,13 +232,11 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       .replace(/\s+/g, " ")
       .trim();
   }
-
   function containsAsWords(haystack, needle) {
     if (!needle) return false;
     var escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp("(^|\\s)" + escaped + "($|\\s)").test(haystack);
   }
-
   function findInDatabase(title, db) {
     var key = normalizeKey(title);
     if (db[key]) return db[key];
@@ -402,8 +254,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     }
     return bestMatch;
   }
-
-  // ===================== UTILITAIRES =====================
   function formatDuration(totalMinutes) {
     var d = Math.floor(totalMinutes / 1440);
     var h = Math.floor((totalMinutes % 1440) / 60);
@@ -418,30 +268,23 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     if (m === 0) return h + " h";
     return h + " h " + m + " min";
   }
-
   function viewDates(e) { return (e.views && e.views.length) ? e.views.slice() : [e.date || todayISO()]; }
   function viewCount(e) { return viewDates(e).length; }
-
   function todayISO() {
     return new Date().toISOString().slice(0, 10);
   }
-
   function formatDateFR(iso) {
     var d = new Date(iso + "T00:00:00");
     return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
   }
-
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-
   function uid() {
     return Date.now() + "-" + Math.random().toString(36).slice(2, 8);
   }
-
-  // ===================== STOCKAGE (localStorage) =====================
   function loadTmdbKey() {
     try { return localStorage.getItem("watchtime:tmdb-key") || ""; } catch (e) { return ""; }
   }
@@ -457,7 +300,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
   function savePosterCache(cache) {
     try { localStorage.setItem("watchtime:poster-cache", JSON.stringify(cache)); } catch (e) {}
   }
-
   function loadEntries() {
     try {
       var raw = localStorage.getItem("watchtime:watch-entries");
@@ -474,8 +316,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       console.error("Erreur de sauvegarde", e);
     }
   }
-
-  // ===================== PARSEUR CSV (mini, sans dépendance) =====================
   function parseCSV(text) {
     var lines = text.split(/\r?\n/).filter(function (l) { return l.length > 0; });
     if (lines.length === 0) return [];
@@ -506,21 +346,16 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     result.push(cur);
     return result;
   }
-
-  // ===================== IMPORT IMDB =====================
   var MOVIE_LIKE_TYPES = { movie: 1, tvMovie: 1, video: 1, short: 1, tvSpecial: 1, documentary: 1 };
   var SERIES_LIKE_TYPES = { tvSeries: 1, tvMiniSeries: 1 };
-
   function parseImdbRuntime(raw) {
     var n = parseInt(String(raw).replace(/[^\d]/g, ""), 10);
     return isFinite(n) && n > 0 ? n : null;
   }
-
   function processImdbRows(rows, existingEntries) {
     var existingIds = {};
     existingEntries.forEach(function (e) { if (e.imdbId) existingIds[e.imdbId] = true; });
     var newEntries = [], unmatched = [], skippedDuplicate = 0;
-
     rows.forEach(function (row) {
       var imdbId = row["Const"] || row["const"];
       var rawTitle = (row["Title"] || row["title"] || "").trim();
@@ -528,14 +363,11 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       var csvRuntime = parseImdbRuntime(row["Runtime (mins)"]);
       var dateRated = row["Date Rated"] || row["Release Date"] || null;
       var date = dateRated && /^\d{4}-\d{2}-\d{2}/.test(dateRated) ? dateRated.slice(0, 10) : todayISO();
-
       if (!rawTitle) return;
       if (imdbId && existingIds[imdbId]) { skippedDuplicate++; return; }
-
       var isSeries = !!SERIES_LIKE_TYPES[titleType];
       var isMovieLike = !!MOVIE_LIKE_TYPES[titleType] || (!isSeries && titleType !== "tvEpisode");
       if (!isSeries && !isMovieLike) return;
-
       if (isSeries) {
         var dbMatch = findInDatabase(rawTitle, KNOWN_SERIES);
         var minutes, episodes, episodeMinutes, note;
@@ -571,15 +403,11 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         });
       }
     });
-
     return { newEntries: newEntries, skippedDuplicate: skippedDuplicate, unmatched: unmatched };
   }
-
-  // ===================== ÉTAT =====================
   var posterCache = loadPosterCache();
   var posterPending = {};
   var tmdbBroken = false;
-
   var state = {
     entries: loadEntries(),
     tmdbKey: loadTmdbKey(),
@@ -623,17 +451,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     libraryTab: "movies",
     librarySearch: ""
   };
-
   function posterCacheKey(type, title) {
     return (type === "movie" ? "m:" : "s:") + normalizeKey(title);
   }
-
-  // Retire les suffixes parenthétiques du type "(US)", "(Wednesday)", "(Money Heist)"
-  // qui font échouer la recherche TMDB, ex. "The Office (US)" -> "The Office"
   function cleanTitleForSearch(title) {
     return title.replace(/\s*\([^)]*\)\s*$/, "").trim() || title;
   }
-
   function tmdbSearchRequest(entry, cleanTitle, language) {
     var endpoint = entry.type === "movie" ? "movie" : "tv";
     var url = "https://api.themoviedb.org/3/search/" + endpoint +
@@ -643,7 +466,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       return res.json().then(function (data) { return { ok: res.ok, data: data }; });
     });
   }
-
   function tmdbDetailsRequest(type, id, language) {
     var endpoint = type === "movie" ? "movie" : "tv";
     var url = "https://api.themoviedb.org/3/" + endpoint + "/" + id +
@@ -652,28 +474,24 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       return res.json().then(function (data) { return { ok: res.ok, data: data }; });
     });
   }
-
   function getCachedPoster(key) {
     var v = posterCache[key];
     if (v && typeof v === "object") return v;
     if (typeof v === "string") return { path: v, id: null }; // ancien format (compat)
     return null;
   }
-
   function ensurePoster(entry) {
     if (!state.tmdbKey || tmdbBroken) return;
     var key = posterCacheKey(entry.type, entry.title);
     if (posterCache.hasOwnProperty(key) || posterPending[key]) return;
     posterPending[key] = true;
     var cleanTitle = cleanTitleForSearch(entry.title);
-
     function handleApiError(result) {
       tmdbBroken = true;
       state.tmdbError = (result.data && result.data.status_message) || "Erreur API TMDB (clé invalide ?)";
       delete posterPending[key];
       render();
     }
-
     function finish(path, id) {
       posterCache[key] = { path: path, id: id || null };
       state.tmdbError = "";
@@ -681,14 +499,11 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       delete posterPending[key];
       render();
     }
-
-    // 1ère tentative : titre nettoyé, en français
     tmdbSearchRequest(entry, cleanTitle, "fr-FR")
       .then(function (result) {
         if (!result.ok || result.data.success === false) { handleApiError(result); return; }
         var first = result.data.results && result.data.results[0];
         if (first && first.poster_path) { finish(first.poster_path, first.id); return; }
-        // 2e tentative : même titre, en anglais (souvent mieux indexé pour les séries étrangères/récentes)
         return tmdbSearchRequest(entry, cleanTitle, "en-US").then(function (result2) {
           if (!result2.ok || result2.data.success === false) { handleApiError(result2); return; }
           var first2 = result2.data.results && result2.data.results[0];
@@ -702,7 +517,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         render();
       });
   }
-
   function posterImgTag(entry) {
     var key = posterCacheKey(entry.type, entry.title);
     var cached = getCachedPoster(key);
@@ -712,7 +526,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     ensurePoster(entry);
     return entry.type === "movie" ? "🎬" : "📺";
   }
-
   function openDetails(entryId) {
     var entry = state.entries.filter(function (e) { return e.id === entryId; })[0];
     if (!entry) return;
@@ -723,7 +536,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     state.modalTmdbId = null;
     state.modalSeasonData = {};
     state.modalExpandedSeason = null;
-
     var key = posterCacheKey(entry.type, entry.title);
     var cached = getCachedPoster(key);
     if (!state.tmdbKey) {
@@ -761,7 +573,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         render();
       });
   }
-
   function closeDetails() {
     state.modalEntry = null;
     state.modalDetails = null;
@@ -772,7 +583,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     state.modalExpandedSeason = null;
     render();
   }
-
   function toggleSeason(seasonNumber) {
     if (state.modalExpandedSeason === seasonNumber) {
       state.modalExpandedSeason = null;
@@ -797,14 +607,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         render();
       });
   }
-
   function recomputeEntryFromEpisodes(entry) {
     var keys = Object.keys(entry.watchedEpisodes || {});
     var sum = 0;
     keys.forEach(function (k) { sum += entry.watchedEpisodes[k] || 0; });
     entry.minutes = sum;
   }
-
   function toggleEpisodeWatched(seasonNumber, episodeNumber, runtime) {
     var entry = state.modalEntry;
     if (!entry) return;
@@ -819,7 +627,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     saveEntries(state.entries);
     render();
   }
-
   function toggleWholeSeason(seasonNumber, episodes, markWatched) {
     var entry = state.modalEntry;
     if (!entry) return;
@@ -833,19 +640,16 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     saveEntries(state.entries);
     render();
   }
-
   function computedTotal() {
     if (state.type === "movie") return Number(state.movieMinutes) || 0;
     return (Number(state.seriesTotalHours) || 0) * 60 + (Number(state.seriesTotalMinutes) || 0);
   }
-
   function resetForm() {
     state.title = ""; state.movieMinutes = ""; state.episodes = ""; state.episodeMinutes = "";
     state.seriesTotalHours = ""; state.seriesTotalMinutes = ""; state.date = todayISO();
     state.formError = ""; state.lookupStatus = "idle"; state.lookupInfo = null; state.lookupSource = null;
     state.lookupCandidates = null;
   }
-
   function applyLocalMatch(found) {
     if (state.type === "movie") {
       state.movieMinutes = String(found.runtimeMinutes);
@@ -860,7 +664,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     state.formError = "";
     render();
   }
-
   function applyTmdbMatch(cleanTitle, tmdbId, tmdbTitle, tmdbYear, details) {
     if (state.type === "movie") {
       var runtime = details.runtime || 0;
@@ -887,7 +690,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         totalEpisodes: totalEpisodes, totalSeasons: details.number_of_seasons || null
       };
     }
-    // On mémorise l'affiche/l'identifiant sous le titre EXACT choisi, pour l'entrée qu'on va créer
     state.title = tmdbTitle;
     var posterKey = posterCacheKey(state.type, tmdbTitle);
     if (!posterCache.hasOwnProperty(posterKey) && details.poster_path) {
@@ -901,7 +703,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     state.formError = "";
     render();
   }
-
   function selectCandidate(id) {
     var candidate = (state.lookupCandidates || []).filter(function (c) { return c.id === id; })[0];
     if (!candidate) return;
@@ -917,11 +718,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       applyTmdbMatch(candidate.title, id, candidate.title, candidate.year, detailsResult.data);
     });
   }
-
   function lookupViaTmdb() {
     var pseudoEntry = { type: state.type };
     var cleanTitle = cleanTitleForSearch(state.title.trim());
-
     function toCandidate(r) {
       return {
         id: r.id,
@@ -930,7 +729,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         posterPath: r.poster_path || null
       };
     }
-
     function onSearchResult(result) {
       if (!result.ok || result.data.success === false) {
         state.lookupStatus = "error";
@@ -957,12 +755,10 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       state.lookupStatus = "choices";
       render();
     }
-
     tmdbSearchRequest(pseudoEntry, cleanTitle, "fr-FR")
       .then(function (result) {
         var hasResults = result.ok && result.data.results && result.data.results.length > 0;
         if (hasResults) { onSearchResult(result); return; }
-        // Rien en français : on retente en anglais avant d'abandonner
         return tmdbSearchRequest(pseudoEntry, cleanTitle, "en-US").then(onSearchResult);
       })
       .catch(function () {
@@ -971,16 +767,13 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         render();
       });
   }
-
   function handleLookup() {
     if (!state.title.trim()) { state.formError = "Tape d'abord un titre à rechercher."; render(); return; }
     state.lookupCandidates = null; state.lookupGenres = null;
     var db = state.type === "movie" ? KNOWN_MOVIES : KNOWN_SERIES;
     var exactKey = normalizeKey(state.title);
     if (db[exactKey]) { applyLocalMatch(db[exactKey]); return; }
-
     if (!state.tmdbKey) {
-      // Sans clé TMDB, on retombe sur l'approximation locale (mieux que rien)
       var fuzzy = findInDatabase(state.title, db);
       if (fuzzy) { applyLocalMatch(fuzzy); return; }
       state.lookupStatus = "error";
@@ -988,13 +781,11 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       render();
       return;
     }
-
     state.lookupStatus = "loading";
     state.formError = "";
     render();
     lookupViaTmdb();
   }
-
   function handleAdd(force) {
     if (!state.title.trim()) { state.formError = "Donne un titre à ce que tu as regardé."; render(); return; }
     var total = computedTotal();
@@ -1030,7 +821,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     resetForm();
     render();
   }
-
   function loadSuggestions() {
     state.suggestLoading = true;
     var owned = {}, dis0 = getDismissed();
@@ -1062,20 +852,16 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       })).then(function () { state.suggestions = pool; state.suggestLoading = false; render(); });
     });
   }
-
   var fbDb = null, fbUid = null, fbTimer = null, fbInited = false;
-
   function fsErr(e) {
     if (e.code === "permission-denied") return "Accès refusé par Firestore : la base doit être créée et les règles publiées (voir étapes Firebase).";
     return "Erreur cloud : " + (e.code || e.message);
   }
-
   function pushNow(entries) {
     fbDb.collection("users").doc(fbUid).set({ entries: JSON.stringify(entries), updated: Date.now() })
       .then(function () { state.fbMsg = "Sauvegardé dans le cloud ✓ (" + entries.length + " titres)"; render(); })
       .catch(function (e) { state.fbMsg = fsErr(e); render(); });
   }
-
   function pushToCloud(entries) {
     if (!fbDb || !fbUid) return;
     clearTimeout(fbTimer);
@@ -1084,7 +870,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         .then(function () { state.fbMsg = "Sauvegardé dans le cloud ✓ (" + entries.length + " titres)"; render(); }, function (e) { state.fbMsg = fsErr(e); render(); });
     }, 1200);
   }
-
   function pullFromCloud() {
     if (!fbDb || !fbUid) return;
     fbDb.collection("users").doc(fbUid).get().then(function (doc) {
@@ -1096,7 +881,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       state.entries = merged; saveEntries(merged); pushNow(merged);
     }).catch(function (e) { state.fbMsg = fsErr(e); render(); });
   }
-
   function initFirebase() {
     var raw = localStorage.getItem("watchtime:fb-config");
     if (fbInited || !raw || typeof firebase === "undefined") return;
@@ -1111,12 +895,10 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       });
     } catch (e) { state.fbMsg = "Configuration Firebase invalide."; }
   }
-
   function fbErr(e) {
     var m = { "auth/invalid-email": "Adresse email invalide.", "auth/weak-password": "Mot de passe trop court (6 caractères minimum).", "auth/email-already-in-use": "Cet email a déjà un compte : utilise « Se connecter ».", "auth/invalid-credential": "Email ou mot de passe incorrect.", "auth/wrong-password": "Email ou mot de passe incorrect.", "auth/user-not-found": "Aucun compte avec cet email.", "auth/network-request-failed": "Pas de connexion internet." };
     return m[e.code] || ("Erreur : " + (e.code || e.message));
   }
-
   function fbAuth(kind) {
     var email = document.getElementById("fbEmail").value.trim(), pw = document.getElementById("fbPass").value;
     state.fbEmail = email; state.fbMsg = "Connexion…"; render();
@@ -1125,7 +907,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       .then(function () { state.fbMsg = ""; })
       .catch(function (e) { state.fbMsg = fbErr(e); render(); });
   }
-
   function accountHtml() {
     var has = !!localStorage.getItem("watchtime:fb-config");
     var h = '<div class="panel"><div class="panel-body" style="border:none;padding-top:16px;"><div class="episodes-title" style="margin-top:0;">Compte et synchronisation</div>';
@@ -1139,9 +920,7 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     if (state.fbMsg) h += '<p class="hint good" style="margin-top:10px;">' + escapeHtml(state.fbMsg) + '</p>';
     return h + '</div></div>';
   }
-
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-
   function rewindData() {
     var y = String(new Date().getFullYear());
     function yv(yr) { var out = []; state.entries.forEach(function (e) { viewDates(e).forEach(function (d) { if (d.slice(0, 4) === yr) out.push({ e: e, d: d }); }); }); return out; }
@@ -1153,7 +932,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     }
     return { y: y, views: views };
   }
-
   function rewindSlides() {
     var D = rewindData(), y = D.y, V = D.views, out = [];
     if (!V.length) return ['<div class="rw-slide"><h2 class="marquee rwbig">PAS ENCORE<br>D\'HISTOIRE</h2><p class="rwfoot">Ajoute des titres pour découvrir ton année.</p></div>'];
@@ -1189,22 +967,17 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     out.push('<div class="rw-slide"><div class="marquee rwsmall">TU AS FAIT DE</div><div class="marquee rwyear">' + y + '</div><h2 class="marquee rwhuge" style="font-size:54px">UN GRAND FILM</h2><div class="rwribbon">À L\'ANNÉE PROCHAINE !</div></div>');
     return out;
   }
-
   function rewindHtml() {
     var sl = rewindSlides(), i = Math.min(state.rewind.i, sl.length - 1);
     return '<div class="story"><div class="rwprog">' + sl.map(function (_, k) { return '<span class="' + (k <= i ? 'on' : '') + '"></span>'; }).join("") + '</div><button class="rwclose" data-rwclose="1" aria-label="Fermer">×</button>' + sl[i] + '<button class="rwtap l" data-rwprev="1" aria-label="Précédent"></button><button class="rwtap r" data-rwnext="1" aria-label="Suivant"></button></div>';
   }
-
   function scoreOf(e) { return e.score != null ? e.score : (e.rating ? e.rating * 2 : 0); }
-
   function rateStyle(v) {
     var c = v < 4 ? "#d9534f" : v < 6 ? "#e8923a" : v < 8 ? "#5fcf80" : "#f1b73a";
     var l = v === 0 ? "Non noté" : v < 3 ? "À éviter" : v < 5 ? "Décevant" : v < 6.5 ? "Moyen" : v < 7.5 ? "Plutôt bien" : v < 8.5 ? "Très bon" : v < 9.5 ? "Coup de cœur" : "Chef-d'œuvre";
     return { c: c, l: l };
   }
-
   var RING = 2 * Math.PI * 64;
-
   function applyRate(v) {
     state.rateVal = v;
     var st = rateStyle(v), ring = document.getElementById("rring");
@@ -1214,7 +987,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     ring.style.stroke = st.c; ring.style.strokeDashoffset = RING * (1 - v / 10);
     document.getElementById("rateRange").style.accentColor = st.c;
   }
-
   function rateHtml() {
     var e = state.entries.filter(function (x) { return x.id === state.rateId; })[0];
     if (!e) return "";
@@ -1225,19 +997,16 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       '<input type="range" id="rateRange" min="0" max="10" step="0.1" value="' + v + '" style="accent-color:' + st.c + '">' +
       '<div class="rbtns"><button id="rateCancel">Annuler</button><button id="rateSave" class="primary">Noter !</button></div><button class="rclear" id="rateClear">Retirer la note</button></div></div>';
   }
-
   function handleDelete(id) {
     state.entries = state.entries.filter(function (e) { return e.id !== id; });
     saveEntries(state.entries);
     render();
   }
-
   function cycleRating(id) {
     var entry = state.entries.filter(function (e) { return e.id === id; })[0];
     if (!entry) return;
     state.rateId = id; state.rateVal = scoreOf(entry) || 5; render();
   }
-
   function tmdbLookupForImport(item) {
     var pseudoEntry = { type: item.type };
     var cleanTitle = cleanTitleForSearch(item.title);
@@ -1274,14 +1043,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       return { error: "réseau" };
     });
   }
-
   function finalizeImport(baseAdded, extraAdded, skippedDuplicate, stillUnmatched) {
     state.importProgress = null;
     state.importSummary = { added: baseAdded + extraAdded, skippedDuplicate: skippedDuplicate, unmatched: stillUnmatched };
     state.importStatus = "done";
     render();
   }
-
   function enrichRemaining(unmatchedList, index, baseAdded, extraAdded, skippedDuplicate, stillUnmatched) {
     if (index >= unmatchedList.length || tmdbBroken || !state.tmdbKey) {
       var rest = unmatchedList.slice(index).map(function (u) { return u.title; });
@@ -1321,7 +1088,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       enrichRemaining(unmatchedList, index + 1, baseAdded, extraAdded, skippedDuplicate, stillUnmatched);
     });
   }
-
   function handleImportFile(file) {
     state.importStatus = "loading";
     state.importSummary = null;
@@ -1350,21 +1116,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     reader.onerror = function () { state.importStatus = "error"; render(); };
     reader.readAsText(file);
   }
-
-  // ===================== RENDU =====================
-  function sprockets(n) {
-    var s = '<div class="sprockets">';
-    for (var i = 0; i < n; i++) s += "<span></span>";
-    return s + "</div>";
-  }
-
   function filterByTitle(items, query) {
     if (state.genreFilter) items = items.filter(function (e) { return (e.genres || []).indexOf(state.genreFilter) !== -1; });
     if (!query || !query.trim()) return items;
     var q = normalizeKey(query);
     return items.filter(function (e) { return normalizeKey(e.title).indexOf(q) !== -1; });
   }
-
   function genreChipsHtml() {
     var type = state.libraryTab === "series" ? "series" : "movie", c = {};
     state.entries.forEach(function (e) { if (e.type === type) (e.genres || []).forEach(function (g) { c[g] = (c[g] || 0) + 1; }); });
@@ -1374,9 +1131,7 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       return '<button class="gchip' + (state.genreFilter === g ? ' on' : '') + '" data-genre="' + escapeHtml(g) + '">' + escapeHtml(g) + '</button>';
     }).join("") + '</div>';
   }
-
   function getDismissed() { try { return JSON.parse(localStorage.getItem("watchtime:dismissed") || "{}"); } catch (e) { return {}; } }
-
   function enrichGenres() {
     state.genreEnriching = true;
     var todo = state.entries.filter(function (e) {
@@ -1395,7 +1150,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     }
     next();
   }
-
   function renderStats(entries) {
     var html = '';
     var rated = entries.filter(function (e) { return scoreOf(e) > 0; })
@@ -1436,7 +1190,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     }
     return html;
   }
-
   function renderEntryList(items) {
     if (items.length === 0) return "";
     var html = '<div class="poster-grid">';
@@ -1467,14 +1220,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     html += "</div>";
     return html;
   }
-
   function renderModal(entry) {
     var key = posterCacheKey(entry.type, entry.title);
     var cached = getCachedPoster(key);
     var posterHtml = cached && cached.path
       ? '<img src="https://image.tmdb.org/t/p/w200' + cached.path + '" alt="">'
       : (entry.type === "movie" ? "🎬" : "📺");
-
     var html = '<div class="modal-overlay" id="modalOverlay">' +
       '<div class="modal-box">' +
       '<button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>' +
@@ -1483,7 +1234,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       '<div>' +
       '<div class="modal-title">' + escapeHtml(entry.title) + '</div>' +
       '<div class="modal-meta">' + formatDuration(entry.minutes);
-
     if (entry.type === "series") {
       if (state.modalDetails && state.modalDetails.number_of_episodes) {
         html += ' · ' + state.modalDetails.number_of_episodes + ' épisodes' +
@@ -1495,7 +1245,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       html += ' · ' + state.modalDetails.runtime + ' min (officiel)';
     }
     html += '</div></div></div>';
-
     var vs = viewDates(entry);
     html += '<div class="episodes-title" style="margin-top:4px;">Visionnages · ' + vs.length + '</div><div class="views">' + vs.map(function (d, i) {
       return '<div class="vrow"><span>' + (i + 1) + '. ' + formatDateFR(d) + '</span>' + (vs.length > 1 ? '<button data-delview="' + i + '" aria-label="Supprimer ce visionnage">×</button>' : '') + '</div>';
@@ -1507,7 +1256,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     } else if (state.modalDetails) {
       var overview = state.modalDetails.overview;
       html += '<p class="modal-overview">' + (overview ? escapeHtml(overview) : "Pas de résumé disponible pour ce titre.") + '</p>';
-
       var gen = entry.genres || (state.modalDetails.genres || []).map(function (g) { return g.name; });
       if (gen.length) html += '<div class="chips">' + gen.map(function (g) { return '<span class="chip">' + escapeHtml(g) + '</span>'; }).join("") + '</div>';
       var wp = state.modalDetails["watch/providers"] && state.modalDetails["watch/providers"].results && state.modalDetails["watch/providers"].results.FR;
@@ -1530,7 +1278,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         });
         html += '</div>';
       }
-
       if (entry.type === "series" && state.modalDetails.seasons && state.modalDetails.seasons.length > 0) {
         var watched = entry.watchedEpisodes || {};
         html += '<div class="episodes-title">Épisodes vus</div>';
@@ -1571,11 +1318,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         });
       }
     }
-
     html += '</div></div>';
     return html;
   }
-
   function render() {
     var activeId = document.activeElement ? document.activeElement.id : null;
     var titleHadFocus = activeId === "titleInput";
@@ -1591,22 +1336,8 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     var sortedMovies = movies.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var sortedSeries = series.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var total = computedTotal();
-
     var html = "";
-
-    // Header
-    html += '<header>' + sprockets(20) +
-      '<div class="wrap header-inner">' +
-      '<div><div class="eyebrow mono">🎟️ <span style="text-transform:uppercase;letter-spacing:0.08em;font-size:12px;">Votre séance personnelle</span></div>' +
-      '<h1 class="title marquee">WATCH TIME</h1></div>' +
-      '<div><div class="total-label mono">Temps total au visionnage</div>' +
-      '<div class="total-value marquee">' + formatDuration(totalMinutes) + '</div></div>' +
-      '</div>' + sprockets(20) + '</header>';
-
-    html += '<main class="wrap">';
-
     html += '<!--S:import-->';
-    // Import panel
     html += '<div class="panel">' +
       '<button class="panel-header" id="toggleImport">' +
       '<span>📤 Importer mon historique IMDb</span><span>' + (state.showImport ? "−" : "+") + '</span></button>';
@@ -1634,9 +1365,7 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       html += '</div>';
     }
     html += '</div>';
-
     html += '<!--E--><!--S:settings-->';
-    // Settings panel (TMDB)
     html += '<div class="panel">' +
       '<button class="panel-header" id="toggleSettings">' +
       '<span>🖼️ Affiches (TMDB)</span><span>' + (state.showSettings ? "−" : "+") + '</span></button>';
@@ -1654,19 +1383,12 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       html += '</div>';
     }
     html += '</div><!--E-->';
-
-    html += '<div class="grid">';
-
-    // Form column
-    html += '<div>';
     html += '<!--S:form-->';
     html += '<div class="panel"><h2 class="card-title marquee">Nouvelle entrée</h2><div class="form-body">';
-
     html += '<div class="toggle-row">' +
       '<button class="toggle-btn' + (state.type === "movie" ? " active" : "") + '" data-type="movie">🎬 Film</button>' +
       '<button class="toggle-btn' + (state.type === "series" ? " active" : "") + '" data-type="series">📺 Série</button>' +
       '</div>';
-
     html += '<div><label class="field-label">Titre</label><div class="title-row">' +
       '<input type="text" id="titleInput" value="' + escapeHtml(state.title) + '" placeholder="' + (state.type === "movie" ? "Ex. Interstellar" : "Ex. The Office") + '">' +
       '<button class="find-btn" id="findBtn"' + (state.lookupStatus === "loading" ? " disabled" : "") + '>' +
@@ -1690,7 +1412,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       html += '</div>';
     }
     html += '</div>';
-
     if (state.type === "movie") {
       html += '<div><label class="field-label">Durée (minutes)</label>' +
         '<input type="number" id="movieMinutesInput" value="' + escapeHtml(state.movieMinutes) + '" placeholder="Ex. 169"></div>';
@@ -1701,18 +1422,14 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         '</div>' +
         '<p class="hint muted">Astuce : ajoute une valeur approximative ici, tu pourras cocher les épisodes précis vus dans la fiche détail après ajout.</p>';
     }
-
     html += '<div><label class="field-label">Date</label><input type="date" id="dateInput" value="' + state.date + '"></div>';
-
     if (total > 0) {
       html += '<div class="computed-box"><span class="serif" style="color:var(--muted);font-size:14px;">Temps calculé</span>' +
         '<span class="mono" style="color:var(--gold);font-size:14px;">' + formatDuration(total) + '</span></div>';
     }
-
     if (state.formError) {
       html += '<p class="hint bad" style="font-size:14px;">' + escapeHtml(state.formError) + '</p>';
     }
-
     if (state.duplicateWarning) {
       html += '<div style="padding:10px 12px;border-radius:8px;background:var(--cardAlt);border:1px solid #D9756B;">' +
         '<p class="hint bad" style="margin:0 0 6px;">« ' + escapeHtml(state.duplicateWarning.title) + ' » est déjà dans ta bibliothèque (ajouté le ' + formatDateFR(state.duplicateWarning.date) + ').</p>' +
@@ -1720,23 +1437,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         '<button id="forceAddBtn" style="width:100%;padding:8px;border-radius:6px;background:var(--goldDim);border:none;color:var(--cream);font-family:\'IBM Plex Mono\',monospace;font-size:12px;text-transform:uppercase;">Ajouter quand même</button>' +
         '</div>';
     }
-
     html += '<button class="add-btn" id="addBtn">➕ Ajouter à la bibliothèque</button>';
     html += '</div></div><!--E-->';
-
-    // Stats
-    html += '<div class="panel stats-panel">' +
-      '<div><div class="stat-label">🎬 Films</div><div class="stat-value marquee">' + movies.length + '</div><div class="stat-sub">' + formatDuration(movieMinutesTotal) + '</div></div>' +
-      '<div><div class="stat-label">📺 Séries</div><div class="stat-value marquee">' + series.length + '</div><div class="stat-sub">' + formatDuration(seriesMinutesTotal) + '</div></div>' +
-      '</div>';
-
-    html += '</div>'; // end form column
-
-    // Library column
-    html += '<div>';
-    html += '<div class="section-title"><span>⏱️</span><h2 class="marquee" style="font-size:24px;">Bibliothèque</h2></div>';
     html += '<!--S:library-->';
-
     if (entries.length === 0) {
       html += '<div class="empty-box">L\'écran est encore vide. Ajoute ton premier film ou ta première série.</div>';
     } else {
@@ -1748,7 +1451,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       if (state.libraryTab === "movies" || state.libraryTab === "series") {
         html += '<input type="text" id="librarySearchInput" value="' + escapeHtml(state.librarySearch) + '" placeholder="Chercher un titre…" style="margin-bottom:14px;">' + genreChipsHtml();
       }
-
       if (state.libraryTab === "movies") {
         var filteredMovies = filterByTitle(sortedMovies, state.librarySearch);
         html += movies.length === 0
@@ -1767,15 +1469,10 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         html += renderStats(entries);
       }
     }
-
-    html += '<!--E--></div>'; // end library column
-    html += '</div>'; // end grid
-    html += '</main>';
-
+    html += '<!--E-->';
     if (state.modalEntry) {
       html += renderModal(state.modalEntry);
     }
-
     var segs = {}, re = /<!--S:(\w+)-->([\s\S]*?)<!--E-->/g, mm;
     while ((mm = re.exec(html))) segs[mm[1]] = mm[2];
     var mi = html.indexOf('<div class="modal-overlay"');
@@ -1833,19 +1530,14 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     document.getElementById("root").innerHTML = html;
     attachEvents(titleHadFocus, searchHadFocus, caretPos);
   }
-
   function attachEvents(titleHadFocus, searchHadFocus, caretPos) {
     var root = document.getElementById("root");
-
     var toggleImport = document.getElementById("toggleImport");
     if (toggleImport) toggleImport.onclick = function () { state.showImport = !state.showImport; render(); };
-
     var toggleSettings = document.getElementById("toggleSettings");
     if (toggleSettings) toggleSettings.onclick = function () { state.showSettings = !state.showSettings; render(); };
-
     var tmdbKeyInput = document.getElementById("tmdbKeyInput");
     if (tmdbKeyInput) tmdbKeyInput.oninput = function () { state.tmdbKey = tmdbKeyInput.value; };
-
     var saveTmdbKeyBtn = document.getElementById("saveTmdbKeyBtn");
     if (saveTmdbKeyBtn) saveTmdbKeyBtn.onclick = function () {
       saveTmdbKey(state.tmdbKey.trim());
@@ -1854,12 +1546,10 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       tmdbBroken = false;
       render();
     };
-
     var importInput = document.getElementById("importInput");
     if (importInput) importInput.onchange = function (e) {
       if (e.target.files && e.target.files[0]) handleImportFile(e.target.files[0]);
     };
-
     root.querySelectorAll("[data-type]").forEach(function (btn) {
       btn.onclick = function () { state.type = btn.getAttribute("data-type"); render(); };
     });
@@ -1938,7 +1628,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     root.querySelectorAll("[data-libtab]").forEach(function (btn) {
       btn.onclick = function () { state.libraryTab = btn.getAttribute("data-libtab"); state.genreFilter = ""; render(); };
     });
-
     var titleInput = document.getElementById("titleInput");
     if (titleInput) {
       titleInput.oninput = function () { state.title = titleInput.value; state.lookupStatus = "idle"; state.lookupInfo = null; state.lookupCandidates = null; state.duplicateWarning = null; };
@@ -1957,24 +1646,18 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         librarySearchInput.setSelectionRange(spos, spos);
       }
     }
-
     var findBtn = document.getElementById("findBtn");
     if (findBtn) findBtn.onclick = handleLookup;
-
     var movieMinutesInput = document.getElementById("movieMinutesInput");
     if (movieMinutesInput) movieMinutesInput.oninput = function () { state.movieMinutes = movieMinutesInput.value; refreshComputedOnly(); };
-
     var seriesHoursInput = document.getElementById("seriesHoursInput");
     if (seriesHoursInput) seriesHoursInput.oninput = function () { state.seriesTotalHours = seriesHoursInput.value; refreshComputedOnly(); };
     var seriesMinutesInput = document.getElementById("seriesMinutesInput");
     if (seriesMinutesInput) seriesMinutesInput.oninput = function () { state.seriesTotalMinutes = seriesMinutesInput.value; refreshComputedOnly(); };
-
     var dateInput = document.getElementById("dateInput");
     if (dateInput) dateInput.onchange = function () { state.date = dateInput.value; };
-
     var addBtn = document.getElementById("addBtn");
     if (addBtn) addBtn.onclick = function () { handleAdd(false); };
-
     var rewatchBtn = document.getElementById("rewatchBtn");
     if (rewatchBtn) rewatchBtn.onclick = function () {
       var dw = state.duplicateWarning; if (!dw) return;
@@ -1984,11 +1667,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     };
     var forceAddBtn = document.getElementById("forceAddBtn");
     if (forceAddBtn) forceAddBtn.onclick = function () { handleAdd(true); };
-
     root.querySelectorAll("[data-select-candidate]").forEach(function (btn) {
       btn.onclick = function () { selectCandidate(Number(btn.getAttribute("data-select-candidate"))); };
     });
-
     root.querySelectorAll("[data-delete]").forEach(function (btn) {
       btn.onclick = function () {
         var id = btn.getAttribute("data-delete");
@@ -1999,20 +1680,16 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         }
       };
     });
-
     root.querySelectorAll("[data-rate]").forEach(function (btn) {
       btn.onclick = function () { cycleRating(btn.getAttribute("data-rate")); };
     });
-
     root.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.onclick = function () { openDetails(btn.getAttribute("data-open")); };
     });
-
     var modalOverlay = document.getElementById("modalOverlay");
     if (modalOverlay) modalOverlay.onclick = function (e) { if (e.target === modalOverlay) closeDetails(); };
     var modalClose = document.getElementById("modalClose");
     if (modalClose) modalClose.onclick = closeDetails;
-
     root.querySelectorAll("[data-toggle-season]").forEach(function (btn) {
       btn.onclick = function () { toggleSeason(Number(btn.getAttribute("data-toggle-season"))); };
     });
@@ -2035,24 +1712,17 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         if (seasonData && seasonData.episodes) toggleWholeSeason(sNum, seasonData.episodes, false);
       };
     });
-
-    // Debounced full re-render on numeric inputs so the computed total updates live
-    // without losing focus: we re-render only the computed box + button state via light touch.
     function refreshComputedOnly() {
       var total = computedTotal();
-      // Full render is simplest and safe here; inputs keep value from state on next render.
-      // To avoid focus loss, we just update text nodes directly instead of full render.
       var addBtnEl = document.getElementById("addBtn");
       var existingBox = root.querySelector(".computed-box .mono");
       if (existingBox) existingBox.textContent = formatDuration(total);
     }
   }
-
   render();
   initFirebase();
 })();
 </script>
 </body>
 </html>
-
 
