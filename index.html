@@ -147,6 +147,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
 .ring{position:relative;width:210px;height:210px;margin:18px auto 6px}.ring svg{width:100%;height:100%}.ring circle{transition:stroke .15s}.rnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:72px;color:#fff}
 .rlabel{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.03em}.rateins input[type=range]{width:100%;height:34px;margin:18px 0 14px}
 .rbtns{display:flex;gap:10px}.rbtns button{flex:1;padding:14px;border-radius:14px;border:1px solid #3a2d1c;background:#1b150f;color:var(--cream);font-weight:600;font-size:15px}.rbtns .primary{background:linear-gradient(#e5604f,#c23d2c);border:none;color:#fff;flex:2}.rclear{margin-top:14px;background:none;border:none;color:var(--muted);font-size:13px}
+.chips2{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.pchip{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid #3a2d1c;background:#1b150f;color:var(--cream);font-size:13px}.pchip.on{background:var(--gold);color:#15120F;border-color:var(--gold)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.kpi{background:linear-gradient(160deg,#241b12,#16110c);border:1px solid #3a2d1c;border-radius:18px;padding:14px}.kpi b{display:block;font-size:30px;color:var(--gold);line-height:1.1}.kpi b small{font-size:15px;color:var(--muted)}.kpi span{color:var(--muted);font-size:12px}
+.hbar{display:grid;grid-template-columns:84px 1fr 48px;align-items:center;gap:10px;margin:10px 0;font-size:13px;color:var(--cream)}.hbar b{text-align:right;color:var(--cream);font-weight:500}.chart{width:100%;margin-top:8px}.more{background:none;border:none;color:var(--gold);margin-top:6px;font-size:13px}.fact{margin:8px 0;font-size:14px;color:var(--cream)}.fact b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -441,6 +444,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     modalExpandedSeason: null,
     screen: "home",
     rateId: null,
+    statPeriod: "all",
+    statPage: "over",
+    statMore: false,
     rateVal: 5,
     rewind: null,
     suggestions: null,
@@ -997,6 +1003,71 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       '<input type="range" id="rateRange" min="0" max="10" step="0.1" value="' + v + '" style="accent-color:' + st.c + '">' +
       '<div class="rbtns"><button id="rateCancel">Annuler</button><button id="rateSave" class="primary">Noter !</button></div><button class="rclear" id="rateClear">Retirer la note</button></div></div>';
   }
+  function statsPage(entries) {
+    var P = state.statPeriod, page = state.statPage, now = new Date(), cut = "";
+    if (P !== "all") { var cd = new Date(now); cd.setMonth(cd.getMonth() - Number(P)); cut = cd.toISOString().slice(0, 10); }
+    var allV = []; entries.forEach(function (e) { viewDates(e).forEach(function (d) { allV.push({ e: e, d: d }); }); });
+    var V = allV.filter(function (v) { return !cut || v.d >= cut; });
+    var first = allV.map(function (v) { return v.d; }).sort()[0];
+    function sum(a) { return a.reduce(function (t, v) { return t + v.e.minutes; }, 0); }
+    var tot = sum(V), seen = {};
+    V.forEach(function (v) { seen[v.e.id] = v.e; });
+    var tl = Object.keys(seen).map(function (k) { return seen[k]; });
+    var sc = tl.map(scoreOf).filter(function (x) { return x > 0; });
+    var avg = sc.length ? (sc.reduce(function (a, b) { return a + b; }, 0) / sc.length).toFixed(1) : "–";
+    var nF = tl.filter(function (e) { return e.type === "movie"; }).length, nS = tl.length - nF;
+    var fMin = sum(V.filter(function (v) { return v.e.type === "movie"; })), sMin = tot - fMin;
+    var chips = '<div class="chips2">' + [["all", "Tout le temps"], ["12", "1 an"], ["6", "6 mois"], ["1", "1 mois"]].map(function (p) {
+      return '<button class="pchip' + (P === p[0] ? ' on' : '') + '" data-period="' + p[0] + '">' + p[1] + '</button>';
+    }).join("") + '</div>';
+    var tabs = '<div class="toggle-row" style="margin-bottom:14px;">' + [["over", "Aperçu"], ["rythm", "Rythme"], ["top", "Classement"]].map(function (t) {
+      return '<button class="toggle-btn' + (page === t[0] ? ' active' : '') + '" data-statpage="' + t[0] + '">' + t[1] + '</button>';
+    }).join("") + '</div>';
+    function kpi(v, l) { return '<div class="kpi"><b class="marquee">' + v + '</b><span>' + l + '</span></div>'; }
+    var h = chips + tabs;
+    if (page === "over") {
+      var fp = nF + nS ? Math.round(nF / (nF + nS) * 100) : 0, sp = tot ? Math.round(sMin / tot * 100) : 0;
+      h += '<div class="kpis">' + kpi(V.length, "titres vus") + kpi(Math.round(tot / 60) + ' h', "de visionnage") + kpi(avg + (sc.length ? ' <small>/10</small>' : ''), "note moyenne") + kpi(first ? formatDateFR(first) : "–", "première vue") + '</div>' +
+        '<div class="glass"><div class="episodes-title" style="margin:0 0 10px;">Répartition</div><div class="donutcard"><div class="donut" style="background:conic-gradient(var(--gold) 0 ' + fp + '%,#8c2f2f ' + fp + '% 100%)"><div class="dh"><b class="marquee">' + tl.length + '</b><small>titres</small></div></div><div class="legend"><div><i style="background:var(--gold)"></i>Films<br>' + nF + ' (' + fp + ' %)</div><div><i style="background:#8c2f2f"></i>Séries<br>' + nS + ' (' + (tl.length ? 100 - fp : 0) + ' %)</div></div></div></div>' +
+        '<div class="glass"><div class="episodes-title" style="margin:0 0 10px;">Temps par type</div>' + [["Séries", sp, "var(--gold)"], ["Films", tot ? 100 - sp : 0, "#8c2f2f"]].map(function (r) {
+          return '<div class="hbar"><span>' + r[0] + '</span><div class="rwtrack"><i style="width:' + r[1] + '%;background:' + r[2] + '"></i></div><b>' + r[1] + ' %</b></div>';
+        }).join("") + '</div>';
+    } else if (page === "rythm") {
+      var days = P === "all" ? Math.max(1, Math.ceil((now - new Date(first || now)) / 864e5)) : Number(P) * 30;
+      var n = P === "1" ? 5 : (P === "all" ? 12 : Number(P)), pts = [], mx = 1;
+      for (var i = n - 1; i >= 0; i--) {
+        var v, lab;
+        if (P === "1") { var a = new Date(now - (i + 1) * 6048e5).toISOString().slice(0, 10), b = new Date(now - i * 6048e5).toISOString().slice(0, 10); v = sum(V.filter(function (x) { return x.d > a && x.d <= b; })); lab = "S-" + i; }
+        else { var dt = new Date(now.getFullYear(), now.getMonth() - i, 1), key = dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2); v = sum(V.filter(function (x) { return x.d.slice(0, 7) === key; })); lab = MOIS[dt.getMonth()].slice(0, 3); }
+        pts.push({ v: v, l: lab }); if (v > mx) mx = v;
+      }
+      var W = 300, H = 140, X = function (k) { return 16 + k * (W - 32) / Math.max(1, pts.length - 1); }, Y = function (v) { return H - 24 - v / mx * (H - 50); };
+      var line = pts.map(function (p, k) { return X(k) + "," + Y(p.v); }).join(" ");
+      h += '<div class="glass"><div class="kpi" style="background:none;border:none;padding:0;text-align:left;"><b class="marquee">' + formatDuration(Math.round(tot / days)) + '</b><span>par jour en moyenne</span></div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4b14c" stop-opacity=".45"/><stop offset="1" stop-color="#e4b14c" stop-opacity="0"/></linearGradient></defs>' +
+        '<polygon points="' + X(0) + ',' + (H - 24) + ' ' + line + ' ' + X(pts.length - 1) + ',' + (H - 24) + '" fill="url(#ag)"/><polyline points="' + line + '" fill="none" stroke="#e4b14c" stroke-width="2.5" stroke-linejoin="round"/>' +
+        pts.map(function (p, k) { return '<circle cx="' + X(k) + '" cy="' + Y(p.v) + '" r="3.5" fill="#e4b14c"/>' + (k % (pts.length > 8 ? 2 : 1) === 0 ? '<text x="' + X(k) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#9a8f7e" font-size="10">' + p.l + '</text>' : ''); }).join("") + '</svg></div>' +
+        '<div class="kpis">' + kpi(formatDuration(tot), "sur la période") + kpi(V.length, "visionnages") + '</div>';
+    } else {
+      var gc = {}, gt = 0;
+      tl.forEach(function (e) { (e.genres || []).forEach(function (g) { gc[g] = (gc[g] || 0) + 1; gt++; }); });
+      var gn = Object.keys(gc).sort(function (a, b) { return gc[b] - gc[a]; }), cols = ["#e5a0d8", "#f0a65a", "#6ec1f0", "#7ad48f", "#f3c14a"];
+      h += '<div class="glass"><div class="episodes-title" style="margin:0 0 10px;">Genres préférés</div>' + (gn.length ? gn.slice(0, state.statMore ? 10 : 5).map(function (g, k) {
+        var p = Math.round(gc[g] / gt * 100);
+        return '<div class="hbar"><span>' + escapeHtml(g) + '</span><div class="rwtrack"><i style="width:' + Math.max(6, p * 2.4) + '%;background:' + cols[k % 5] + '"></i></div><b>' + p + ' %</b></div>';
+      }).join("") + (gn.length > 5 ? '<button class="more" data-moregenres="1">' + (state.statMore ? "Voir moins" : "Voir plus") + '</button>' : '') : '<p class="hint muted">Les genres se chargent depuis la Bibliothèque (clé TMDB requise).</p>') + '</div>';
+      var best = tl.filter(function (e) { return scoreOf(e) > 0; }).sort(function (a, b) { return scoreOf(b) - scoreOf(a); }).slice(0, 3);
+      h += '<div class="glass"><div class="episodes-title" style="margin:0 0 10px;">Top 3</div>' + (best.length ? '<div class="rwcards">' + best.map(function (e, k) {
+        return '<div class="rwc' + (k === 0 ? ' first' : '') + '"><span class="rwrank">' + (k + 1) + '</span><div class="pp">' + posterImgTag(e) + '</div><small>' + escapeHtml(e.title) + '<br><b style="color:var(--gold)">★ ' + (Math.round(scoreOf(e) * 10) / 10) + '</b></small></div>';
+      }).join("") + '</div>' : '<p class="hint muted">Note tes titres pour voir ton top 3.</p>') + '</div>';
+      var longest = entries.filter(function (e) { return e.type === "series"; }).sort(function (a, b) { return (b.totalEpisodes || b.episodes || 0) - (a.totalEpisodes || a.episodes || 0); })[0];
+      h += '<div class="glass"><div class="episodes-title" style="margin:0 0 6px;">Fun facts</div><p class="fact">Tu as regardé <b>' + gn.length + '</b> genres différents.</p>' +
+        (longest && (longest.totalEpisodes || longest.episodes) ? '<p class="fact">Ta série la plus longue : <b>' + (longest.totalEpisodes || longest.episodes) + ' épisodes</b> (' + escapeHtml(longest.title) + ').</p>' : '') +
+        (tl.length ? '<p class="fact">Tu as vu plus de <b>' + (nF >= nS ? "films" : "séries") + '</b> que de ' + (nF >= nS ? "séries" : "films") + ' (' + Math.round(Math.max(nF, nS) / tl.length * 100) + ' % des titres).</p>' : '') + '</div>';
+    }
+    return h;
+  }
+
   function handleDelete(id) {
     state.entries = state.entries.filter(function (e) { return e.id !== id; });
     saveEntries(state.entries);
@@ -1149,46 +1220,6 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
         .then(function () { if (i % 15 === 0) { saveEntries(state.entries); render(); } next(); });
     }
     next();
-  }
-  function renderStats(entries) {
-    var html = '';
-    var rated = entries.filter(function (e) { return scoreOf(e) > 0; })
-      .slice().sort(function (a, b) { return scoreOf(b) - scoreOf(a); }).slice(0, 5);
-    html += '<div class="episodes-title" style="margin-top:0;">Tes meilleures notes</div>';
-    if (rated.length === 0) {
-      html += '<div class="empty-box">Aucune note pour l\'instant — tape sur le petit cercle en bas des affiches pour noter.</div>';
-    } else {
-      html += '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">';
-      rated.forEach(function (e) {
-        html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--cardAlt);border-radius:8px;">' +
-          '<span class="serif" style="color:var(--cream);font-size:14px;">' + escapeHtml(e.title) + '</span>' +
-          '<span class="mono" style="color:var(--gold);font-size:13px;">' + "★ " + (Math.round(scoreOf(e) * 10) / 10) + " / 10" + '</span></div>';
-      });
-      html += '</div>';
-    }
-    var byMonth = {};
-    entries.forEach(function (e) {
-      viewDates(e).forEach(function (d) { var m = d.slice(0, 7); byMonth[m] = (byMonth[m] || 0) + e.minutes; });
-    });
-    var months = Object.keys(byMonth).sort().slice(-6);
-    html += '<div class="episodes-title">Temps par mois</div>';
-    if (months.length === 0) {
-      html += '<div class="empty-box">Pas encore assez de données.</div>';
-    } else {
-      var maxVal = Math.max.apply(null, months.map(function (m) { return byMonth[m]; }));
-      html += '<div style="display:flex;align-items:flex-end;gap:8px;height:140px;padding:10px;background:var(--cardAlt);border-radius:10px;">';
-      months.forEach(function (m) {
-        var val = byMonth[m];
-        var h = maxVal > 0 ? Math.max(4, Math.round((val / maxVal) * 100)) : 4;
-        var label = m.slice(5, 7) + "/" + m.slice(2, 4);
-        html += '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">' +
-          '<div class="mono" style="font-size:9px;color:var(--muted);margin-bottom:4px;">' + formatDuration(val) + '</div>' +
-          '<div style="width:100%;height:' + h + '%;background:var(--gold);border-radius:4px 4px 0 0;"></div>' +
-          '<div class="mono" style="font-size:10px;color:var(--muted);margin-top:6px;">' + label + '</div></div>';
-      });
-      html += '</div>';
-    }
-    return html;
   }
   function renderEntryList(items) {
     if (items.length === 0) return "";
@@ -1466,7 +1497,7 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
           ? '<div class="empty-box">Aucun résultat pour « ' + escapeHtml(state.librarySearch) + ' ».</div>'
           : renderEntryList(filteredSeries);
       } else {
-        html += renderStats(entries);
+        html += statsPage(entries);
       }
     }
     html += '<!--E-->';
@@ -1507,11 +1538,7 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
     } else if (scr === "library") {
       body = '<div class="topbar"><h1 class="marquee ttl gold">BIBLIOTHÈQUE</h1></div>' + (segs.library || "");
     } else if (scr === "stats") {
-      var tot = movieMinutesTotal + seriesMinutesTotal, fp = tot ? Math.round(movieMinutesTotal / tot * 100) : 0;
-      body = '<div class="topbar"><h1 class="marquee ttl gold">STATISTIQUES</h1></div>' +
-        '<div class="glass two"><div><small>🎬 FILMS</small><b class="marquee">' + movies.length + '</b><em>' + formatDuration(movieMinutesTotal) + '</em></div><div><small>📺 SÉRIES</small><b class="marquee">' + series.length + '</b><em>' + formatDuration(seriesMinutesTotal) + '</em></div></div>' +
-        '<div class="glass donutcard"><div class="donut" style="background:conic-gradient(var(--gold) 0 ' + fp + '%,#8c2f2f ' + fp + '% 100%)"><div class="dh"><b class="marquee">' + formatDuration(tot) + '</b><small>au total</small></div></div><div class="legend"><div><i style="background:var(--gold)"></i>Films ' + fp + '%</div><div><i style="background:#8c2f2f"></i>Séries ' + (100 - fp) + '%</div></div></div>' +
-        renderStats(entries);
+      body = '<div class="topbar"><h1 class="marquee ttl gold">STATISTIQUES</h1></div>' + statsPage(entries);
     } else if (scr === "add") {
       body = back("NOUVELLE ENTRÉE") + (segs.form || "");
     } else {
@@ -1611,6 +1638,9 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
       };
       g("rateClear").onclick = function () { var e = cur(); if (e) { delete e.rating; delete e.score; saveEntries(state.entries); } state.rateId = null; render(); };
     }
+    root.querySelectorAll("[data-period]").forEach(function (b) { b.onclick = function () { state.statPeriod = b.getAttribute("data-period"); render(); }; });
+    root.querySelectorAll("[data-statpage]").forEach(function (b) { b.onclick = function () { state.statPage = b.getAttribute("data-statpage"); render(); }; });
+    root.querySelectorAll("[data-moregenres]").forEach(function (b) { b.onclick = function () { state.statMore = !state.statMore; render(); }; });
     root.querySelectorAll("[data-rewind]").forEach(function (b) { b.onclick = function () { state.rewind = { i: 0 }; render(); }; });
     root.querySelectorAll("[data-rwclose]").forEach(function (b) { b.onclick = function () { state.rewind = null; render(); }; });
     root.querySelectorAll("[data-rwnext]").forEach(function (b) {
@@ -1725,4 +1755,5 @@ input[type=password],textarea{width:100%;padding:9px 12px;border-radius:12px;bac
 </script>
 </body>
 </html>
+
 
